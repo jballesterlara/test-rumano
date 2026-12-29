@@ -168,7 +168,7 @@ function barajar(a){ // Fisher-Yates
 }
 
 /* ---------- Estado ---------- */
-const nuevo=()=>({v:1,size:8,rule:2,deck:barajar(IDS),last:[],folder:{},fSeen:[],fLast:null,fPrev:[],hist:[],cur:null,res:null});
+const nuevo=()=>({v:1,size:8,rule:2,laps:0,deck:barajar(IDS),last:[],folder:{},fSeen:[],fLast:null,fPrev:[],hist:[],cur:null,res:null});
 let guardaOK=true;
 function sanear(d){ // reconstruye el estado aceptando solo valores válidos
   if(!d||typeof d!=="object"||d.v!==1||!Array.isArray(d.deck)||!d.folder||typeof d.folder!=="object")throw Error("formato");
@@ -186,6 +186,10 @@ function sanear(d){ // reconstruye el estado aceptando solo valores válidos
   if(it.length)s.cur={k:d.cur.k==="f"?"f":"n",pos:Math.min(ent(d.cur.pos,0),it.length-1),items:it.map(i=>({id:i.id,ans:resp(i.ans),ord:Array.isArray(i.ord)&&[...i.ord].sort().join()==="0,1,2,3"?i.ord.slice():[0,1,2,3]}))};
   it=items(d.res);
   if(it.length)s.res={k:d.res.k==="f"?"f":"n",items:it.map(i=>({id:i.id,ans:resp(i.ans)})),fuera:ids(d.res.fuera)};
+  // vueltas: guardadas o, si el progreso es de antes de contarlas, deducidas de las preguntas ya sorteadas
+  // (exacto salvo que en tests abandonados se hayan ido 50 preguntas o más: entonces, el mínimo seguro)
+  const usadas=s.hist.reduce((a,h)=>a+(h.k==="n"?h.ok+h.ko+h.nu:0),0)+(s.cur&&s.cur.k==="n"?s.cur.items.length:0);
+  s.laps=Number.isInteger(d.laps)&&d.laps>=0?d.laps:Math.max(0,Math.ceil((usadas-(TOTAL-s.deck.length))/TOTAL));
   return s;
 }
 function cargar(){
@@ -205,7 +209,7 @@ function sacarNormal(n){
     const resto=S.deck, fuera=new Set([...resto,...S.last]);
     const mazo=[...barajar(IDS.filter(i=>!fuera.has(i))),...barajar([...fuera])];
     pick=[...resto,...mazo.splice(0,n-resto.length)];
-    S.deck=mazo;
+    S.deck=mazo;S.laps++;
   }
   S.last=pick.slice();
   return barajar(pick);
@@ -251,8 +255,8 @@ function corregir(){
 const UA=navigator.userAgent, IOS=/iPhone|iPad|iPod/.test(UA)||(/Mac/.test(UA)&&navigator.maxTouchPoints>1), ANDROID=/Android/.test(UA), MOVIL=IOS||ANDROID;
 const INSTALADA=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 let aviso=null, hecho=false; // aviso = diálogo de instalación que ofrece el navegador
-addEventListener("beforeinstallprompt",e=>{e.preventDefault();aviso=e;if(vista==="instalar"||vista==="home")pintar()});
-addEventListener("appinstalled",()=>{aviso=null;hecho=true;if(vista==="instalar"||vista==="home")pintar()});
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();aviso=e;if(vista==="instalar"||vista==="opciones")pintar()});
+addEventListener("appinstalled",()=>{aviso=null;hecho=true;if(vista==="instalar"||vista==="opciones")pintar()});
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 if(INSTALADA&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 
@@ -290,22 +294,30 @@ instalar(){
   <button data-a="inicio" style="width:100%">Usar sin instalar</button>`;
 },
 home(){
-  const nor=S.hist.filter(h=>h.k==="n"), ok=nor.reduce((a,h)=>a+h.ok,0), tot=nor.reduce((a,h)=>a+h.ok+h.ko+h.nu,0);
-  const nf=Object.keys(S.folder).length, vis=TOTAL-S.deck.length, nF=S.hist.length-nor.length;
-  const c=S.cur, hechas=c?c.items.filter(i=>i.ans!==null).length:0;
+  const nf=Object.keys(S.folder).length, c=S.cur, hechas=c?c.items.filter(i=>i.ans!==null).length:0;
   return `<h1 tabindex="-1">Romanian Culture and Civilisation</h1>
   ${c?`<section class="caja"><h2>Tienes un test a medias</h2><p class="gris">${c.k==="f"?"Test de falladas":"Test normal"}, ${hechas} de ${c.items.length} respondidas.</p>
   <div class="fila"><button class="pri" data-a="seguir">Continuar test</button><button class="peligro" data-a="abandonar">Abandonar</button></div></section>`:""}
   <section class="caja"><button class="pri gordo" data-a="normal">Hacer test (${S.size} preguntas)</button>
-  <div class="fila sep" style="margin:12px 0 18px"><span class="gris">Preguntas por test</span>${seg("size",[[7,"7"],[8,"8"],[9,"9"]],S.size,"Preguntas por test")}</div>
-  <button class="sec" data-a="carpeta">Carpeta de preguntas falladas (${nf})</button></section>
+  <div class="fila sep" style="margin:12px 0 0"><span class="gris">Preguntas por test</span>${seg("size",[[7,"7"],[8,"8"],[9,"9"]],S.size,"Preguntas por test")}</div></section>
+  <section class="caja"><button class="sec gordo" data-a="falladas" ${nf?"":"disabled"}>Hacer test de falladas (${nf})</button>${nf?"":'<p class="gris" style="margin:10px 0 0">No tienes preguntas falladas.</p>'}</section>
+  <button style="width:100%" data-a="opciones">Progreso y opciones</button>`;
+},
+opciones(){
+  const nor=S.hist.filter(h=>h.k==="n"), sum=(a,k)=>a.reduce((x,h)=>x+h[k],0), ok=sum(nor,"ok"), tot=ok+sum(nor,"ko")+sum(nor,"nu");
+  const nf=Object.keys(S.folder).length, vis=TOTAL-S.deck.length, nF=S.hist.length-nor.length, nu=sum(S.hist,"nu"), dadas=S.laps+(vis===TOTAL?1:0);
+  const dato=(v,t)=>`<div><dt>${t}</dt><dd>${v}</dd></div>`, ac=sum(S.hist,"ok"), fa=sum(S.hist,"ko");
+  return `<h1 tabindex="-1">Progreso y opciones</h1>
   <section class="caja"><h2>Tu progreso</h2><dl class="datos">
-  <div><dt>${S.hist.length===1?"test completado":"tests completados"}${nF?` (${nF} de falladas)`:""}</dt><dd>${S.hist.length}</dd></div>
-  <div><dt>media de aciertos${nF?" en tests normales":""}</dt><dd>${tot?pct(ok,tot)+" %":"–"}</dd></div>
-  <div><dt>por salir en esta vuelta</dt><dd>${S.deck.length}</dd></div></dl>
-  <div class="barra" style="margin-top:16px"><i style="width:${vis/TOTAL*100}%"></i></div><p class="gris" style="margin:0">${vis} / ${TOTAL} vistas en este ciclo</p></section>
-  ${S.hist.length?`<section class="caja"><details><summary>Últimos resultados</summary><table><tr><th>Fecha</th><th>Test</th><th>Aciertos</th></tr>${S.hist.slice(-10).reverse().map(h=>`<tr><td>${new Date(h.f).toLocaleString("es-ES",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</td><td>${h.k==="f"?"Falladas":"Normal"}</td><td>${h.ok} / ${h.ok+h.ko+h.nu}</td></tr>`).join("")}</table></details>${S.res?'<button data-a="verres" style="margin-top:14px">Ver última corrección</button>':""}</section>`:""}
-  <div class="fila"><button data-a="exportar">Exportar progreso</button><button data-a="importar">Importar progreso</button><button data-a="compartir">Compartir la app</button>${INSTALADA||hecho?"":'<button data-a="verinst">Instalar</button>'}</div>`;
+  ${dato(ac,ac===1?"respuesta acertada":"respuestas acertadas")}${dato(fa,fa===1?"respuesta fallada":"respuestas falladas")}${dato(tot?pct(ok,tot)+" %":"–","media de aciertos"+(nF?" en tests normales":""))}
+  ${dato(S.hist.length,(S.hist.length===1?"test hecho":"tests hechos")+(nF?` (${nF} de falladas)`:""))}${dato(dadas,dadas===1?"vuelta completa a las "+TOTAL:"vueltas completas a las "+TOTAL)}${dato(nf,nf===1?"pregunta en la carpeta de falladas":"preguntas en la carpeta de falladas")}</dl>
+  <p class="gris" style="margin:16px 0 0">${vis===TOTAL?"Han salido las "+TOTAL+" preguntas. El próximo test empieza otra vuelta.":`Vuelta ${S.laps+1}: han salido ${vis} de ${TOTAL} preguntas.`}${nu?` Has dejado ${nu} sin responder en total.`:""}</p>
+  ${S.hist.length?`<details style="margin-top:16px"><summary>Últimos resultados</summary><table><tr><th>Fecha</th><th>Test</th><th>Aciertos</th></tr>${S.hist.slice(-10).reverse().map(h=>`<tr><td>${new Date(h.f).toLocaleString("es-ES",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</td><td>${h.k==="f"?"Falladas":"Normal"}</td><td>${h.ok} / ${h.ok+h.ko+h.nu}</td></tr>`).join("")}</table></details>`:""}</section>
+  <button class="sec" style="margin-bottom:16px" data-a="carpeta">Ver preguntas falladas (${nf})</button>
+  <section class="caja"><h2>Compartir la app</h2><p class="gris">Envía el enlace para que otra persona se la instale. Tu progreso no se comparte.</p>
+  <div class="fila"><button data-a="compartir">Compartir la app</button>${INSTALADA||hecho?"":'<button data-a="verinst">Instalar</button>'}</div></section>
+  <section class="caja"><h2>Copia de tu progreso</h2><p class="gris">Exporta un archivo para no perder tu progreso o para llevarlo a otro dispositivo.</p>
+  <div class="fila"><button data-a="exportar">Exportar progreso</button><button data-a="importar">Importar progreso</button></div></section>`;
 },
 test(){
   const c=S.cur, n=c.items.length, it=c.items[c.pos], q=Q.get(it.id), r=c.items.filter(i=>i.ans!==null).length;
@@ -357,7 +369,7 @@ const ACC={
       else{await navigator.clipboard.writeText(url);preguntar("Enlace copiado",url,"Entendido",null)}
     }catch(e){if(e.name!=="AbortError")preguntar("Comparte este enlace",url,"Entendido",null)}
   },
-  normal:()=>lanzar("n"), falladas:()=>lanzar("f"), seguir:()=>ir("test"), carpeta:()=>ir("carpeta"), verres:()=>{filtro="todas";ir("res")},
+  normal:()=>lanzar("n"), falladas:()=>lanzar("f"), seguir:()=>ir("test"), carpeta:()=>ir("carpeta"), opciones:()=>ir("opciones"), verres:()=>{filtro="todas";ir("res")},
   async abandonar(){if(await preguntar("¿Abandonar el test?","No se corregirá y sus preguntas cuentan como vistas en este ciclo.","Abandonar")){S.cur=null;guardar();ir("home")}},
   size(v){S.size=+v;guardar();pintar()}, rule(v){S.rule=+v;guardar();pintar()}, filtro(v){filtro=v;pintar()},
   resp(v){S.cur.items[S.cur.pos].ans=+v;guardar();pintar()},
