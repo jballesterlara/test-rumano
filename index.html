@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Test de Rumano</title>
+<meta name="description" content="50 preguntas tipo test de cultura y civilización rumana, en tandas de 8.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b4a94">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Test Rumano">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{--azul:#0b4a94;--azul-osc:#073569;--azul-cl:#e6eef8;--fondo:#f1f4f8;--texto:#16202c;--gris:#566375;--borde:#cbd4df;
+--verde:#14702f;--verde-cl:#e4f4e8;--rojo:#b3201d;--rojo-cl:#fdeaea;--ambar:#7a4d00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:var(--azul);color:#fff}
+header div{max-width:960px;margin:auto;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:70px}
+header b{font-size:1.1rem}
+main{max-width:960px;margin:auto;padding:20px 16px 48px}
+h1{font-size:1.5rem;line-height:1.25;margin:0 0 14px}h1:focus{outline:0}
+h2{font-size:1.1rem;margin:0 0 10px}
+p{margin:0 0 12px}
+.gris{color:var(--gris);font-size:.92rem}
+.caja{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:18px;margin-bottom:16px}
+button{font:inherit;color:inherit;cursor:pointer;min-height:46px;border-radius:8px;border:1.5px solid var(--borde);background:#fff;padding:9px 16px;font-weight:600}
+button:hover:not(:disabled){border-color:var(--azul)}
+button:focus-visible,summary:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.pri{background:var(--azul);border-color:var(--azul);color:#fff}.pri:hover:not(:disabled){background:var(--azul-osc)}
+.gordo{width:100%;font-size:1.2rem;min-height:64px}
+.sec{width:100%;min-height:56px;color:var(--azul);border-color:var(--azul)}
+.peligro{color:var(--rojo)}
+header button{background:transparent;color:#fff;border-color:#ffffff80}header button:hover:not(:disabled){border-color:#fff}
+.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sep{justify-content:space-between}
+.seg{display:inline-flex;border:1.5px solid var(--borde);border-radius:8px;overflow:hidden;background:#fff}
+.seg button{border:0;border-radius:0;min-width:46px}.seg button+button{border-left:1.5px solid var(--borde)}
+.seg button[aria-pressed=true]{background:var(--azul);color:#fff}
+.seg button:focus-visible{outline-offset:-4px}
+.datos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0}
+.datos div{display:flex;flex-direction:column}
+.datos dt{color:var(--gris);font-size:.88rem;order:2}.datos dd{margin:0;font-size:1.7rem;font-weight:700;line-height:1.2}
+.barra{height:10px;border-radius:5px;background:#dbe2ea;overflow:hidden;margin:8px 0}
+.barra i{display:block;height:100%;background:var(--azul)}
+.test{display:grid;gap:16px}
+.test .caja{margin:0}
+.enun{font-size:1.3rem;line-height:1.4;font-weight:650;margin:0 0 18px;overflow-wrap:anywhere}
+.op{display:flex;gap:14px;align-items:center;width:100%;text-align:left;min-height:62px;margin-bottom:10px;font-weight:500;font-size:1.08rem;padding:10px 14px}
+.op b{flex:none;width:36px;height:36px;border-radius:6px;display:grid;place-items:center;background:var(--azul-cl);color:var(--azul)}
+.op[aria-pressed=true]{border-color:var(--azul);background:var(--azul-cl);box-shadow:inset 0 0 0 1px var(--azul)}
+.op[aria-pressed=true] b{background:var(--azul);color:#fff}
+.cuad{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;margin-bottom:12px}
+.cuad button{padding:0}
+.cuad .r{background:var(--azul);color:#fff;border-color:var(--azul)}
+.cuad [aria-current]{box-shadow:0 0 0 3px #f2a900;border-color:#fff}
+.ley{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.85rem;color:var(--gris);margin-bottom:14px}
+.ley i{display:inline-block;width:13px;height:13px;border-radius:3px;border:1.5px solid var(--borde);vertical-align:-1px;margin-right:5px}
+.marc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.marc div{border-radius:10px;padding:14px 16px;border:1.5px solid}
+.marc strong{display:block;font-size:2.1rem;line-height:1.15}.marc span{font-size:1.25rem;white-space:nowrap}
+.ok{background:var(--verde-cl);color:var(--verde);border-color:var(--verde)!important}
+.ko{background:var(--rojo-cl);color:var(--rojo);border-color:var(--rojo)!important}
+.nu{background:#fff;color:var(--gris);border-color:var(--borde)!important}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:.88rem;color:var(--gris);margin-bottom:8px}
+.meta b.v{color:var(--verde)}.meta b.x{color:var(--rojo)}
+.tq{font-weight:650;margin:0 0 10px;font-size:1.08rem;overflow-wrap:anywhere}
+.lista{list-style:none;margin:0 0 12px;padding:0}
+.lista li{padding:7px 12px;border:1.5px solid transparent;border-radius:7px;overflow-wrap:anywhere}
+.lista small{display:block;font-weight:700}
+.sol{border:1.5px solid;border-radius:7px;padding:10px 12px;margin:0 0 10px;overflow-wrap:anywhere}
+.sol small{display:block;font-weight:700}
+.nota{font-size:.9rem;color:var(--gris);margin:0;overflow-wrap:anywhere}
+.nota.pdf{color:var(--ambar)}
+.aviso{background:#fff6de;border:1px solid #e5c36a;border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:.93rem}
+details table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.93rem}
+details td,details th{text-align:left;padding:7px 4px;border-top:1px solid var(--borde)}
+summary{cursor:pointer;font-weight:600}
+dialog{border:0;border-radius:12px;padding:22px;max-width:430px;width:calc(100% - 32px);color:inherit;box-shadow:0 10px 40px #0005}
+dialog::backdrop{background:#0b1a2c99}
+dialog .fila{justify-content:flex-end;margin-top:18px}
+@media(min-width:800px){.test{grid-template-columns:1fr 270px;align-items:start}.test>.cab{grid-column:1/-1}}
+@media(max-width:480px){.datos dd{font-size:1.35rem}.enun{font-size:1.18rem}.nav button{flex:1}}
+@media(prefers-reduced-motion:no-preference){.barra i{transition:width .2s}}
+.inst{text-align:center}.inst img{width:96px;height:96px;border-radius:22px;display:block;margin:6px auto 14px}
+.pasos{text-align:left;padding-left:1.4em;margin:0 0 14px}.pasos li{margin-bottom:10px}
+</style>
+</head>
+<body>
+<header><div><b>Test de Rumano</b><button id="salir" hidden>Inicio</button></div></header>
+<main id="app"></main>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><p id="dp"></p><div class="fila"><button id="dn"></button><button id="ds" class="pri"></button></div></dialog>
+<input type="file" id="fich" accept=".json,application/json" hidden>
+<script>
+"use strict";
+/* Banco: texto literal del PDF salvo donde hay e = [original, corregido]. n = número, p = página, q = enunciado, o = opciones a-d, c = índice de la correcta, x = nota del PDF */
+const BANCO=[
+{"n": 1, "p": 1, "q": "Care sunt vecinii României la nord, est, sud, sud-vest și vest?", "o": ["Ucraina, Republica Moldova, Bulgaria, Serbia, Ungaria", "Polonia, Ucraina, Republica Moldova, Bulgaria, Serbia", "Ungaria, Republica Moldova, Bulgaria, Serbia, Polonia", "Ucraina, Ungaria, Bulgaria, Serbia, Republica Moldova"], "c": 0},
+{"n": 2, "p": 1, "q": "Ce mare limitează România în partea de est și sud-est?", "o": ["Marea Egee", "Marea Mediterană", "Marea Neagră", "Marea Baltică"], "c": 2},
+{"n": 3, "p": 1, "q": "Care dintre următoarele animale este prezent în pădurile montane din Carpații României?", "o": ["Cangurul roșu", "Cămila bactriană", "Jaguarul", "Ursul brun"], "c": 3},
+{"n": 4, "p": 1, "q": "Care dintre următoarele state se află la sud de România, granița fiind marcată în mare parte de Dunăre?", "o": ["Ungaria", "Ucraina", "Serbia", "Bulgaria"], "c": 3},
+{"n": 5, "p": 1, "q": "Care clădire din București este menționată ca fiind a doua cea mai mare clădire administrativă din lume?", "o": ["Ateneul Român", "Palatul Parlamentului", "Palatul de Justiție", "Universitatea din București"], "c": 1},
+{"n": 6, "p": 1, "q": "Ce instituție funcționează în prezent în clădirea monumentală a fostului Palat de Justiție din Craiova?", "o": ["Primăria Municipiului Craiova", "Muzeul de Artă", "Sediul Universității", "Prefectura"], "c": 2},
+{"n": 7, "p": 2, "q": "Ce festival de prestigiu organizează periodic Teatrul Național din Craiova?", "o": ["Festivalul Internațional de Arhitectură Eclectică", "Târgul de Crăciun din Europa", "Festivalul Internațional Shakespeare", "Expoziția Universală de la Paris"], "c": 2},
+{"n": 8, "p": 2, "q": "Care este numele vechii cetăți dacice și romane care s-a aflat pe teritoriul actual al Craiovei?", "o": ["Micul Paris", "Pelendava", "Sarmizegetusa", "Kralj"], "c": 1},
+{"n": 9, "p": 2, "q": "Ce reprezintă culoarea albastră de pe drapelul României?", "o": ["bogăția ogoarelor și prosperitatea", "cerul senin, libertatea și spiritualitatea profundă a poporului", "sângele vărsat de eroi de-a lungul veacurilor", "unitatea și independența statului"], "c": 1},
+{"n": 10, "p": 2, "q": "Ce regiune istorică este reprezentată pe stema României prin doi delfini față în față?", "o": ["Oltenia cu Banatul", "Moldova", "Transilvania", "Dobrogea"], "c": 3},
+{"n": 11, "p": 2, "q": "Cine a fost regele dac care a condus luptele împotriva campaniilor militare organizate de împăratul Traian?", "o": ["Burebista", "Decebal", "Dromihete", "Scorilo"], "c": 1},
+{"n": 12, "p": 2, "q": "Ce resursă naturală extrem de valoroasă din Dacia a constituit o pradă uriașă de război și a ajutat finanțele Romei?", "o": ["sarea", "fierul", "cărbunele", "aurul și argintul"], "c": 3},
+{"n": 13, "p": 2, "q": "Cum se numește celebrul monument din Roma care descrie în imagini de piatră scene din războaiele daco-romane?", "o": ["Panteonul", "Columna lui Traian", "Colosseumul", "Arcul lui Titus"], "c": 1},
+{"n": 14, "p": 3, "q": "Care sunt limbile romanice?", "o": ["româna, italiana, sarda, franceza, occitana, spaniola, catalana, portugheza.", "româna, italiana, engleza, franceza, spaniola, portugheza, italiana.", "germana, engleza, româna, franceza, italiana, spaniola, portugheza.", "româna, italiana, franceza, spaniola, portugheza."], "c": 0},
+{"n": 15, "p": 3, "q": "În ce interval de timp s-a desfășurat primul război daco-roman condus de împăratul Traian?", "o": ["87 - 89 d.Hr.", "105 - 106 d.Hr.", "101 - 102 d.Hr.", "110 - 112 d.Hr."], "c": 2},
+{"n": 16, "p": 3, "q": "În ce an s-a încheiat cel de-al doilea război daco-roman prin cucerirea și transformarea Daciei în provincie romană?", "o": ["106 d.Hr.", "102 d.Hr.", "117 d.Hr.", "98 d.Hr."], "c": 0},
+{"n": 17, "p": 3, "q": "Care erau cele trei țări românești din trecut?", "o": ["Transilvania, Oltenia și Muntenia", "Țara Românească, Moldova și Transilvania", "Moldova, Bucovina și Dobrogea", "Craiova, București și Suceava"], "c": 1},
+{"n": 18, "p": 3, "q": "De ce istoricii i-au spus lui Mircea „cel Bătrân”?", "o": ["pentru că a devenit domnitor la o vârstă foarte înaintată", "pentru că avea părul alb și era mereu obosit", "pentru a-l distinge de nepotul său și pentru că a fost un lider înțelept", "pentru că a trăit mai mult de 100 de ani"], "c": 2},
+{"n": 19, "p": 3, "q": "Unde a câștigat Mircea cel Bătrân o bătălie faimoasă împotriva turcilor?", "o": ["la Călugăreni", "la Suceava", "la Bran", "la Rovine"], "c": 3},
+{"n": 20, "p": 3, "q": "Ce construia Ștefan cel Mare după fiecare victorie militară importantă?", "o": ["o cetate mare din piatră pentru soldați", "o biserică sau o mănăstire", "o statuie uriașă în centrul orașului", "un palat nou pentru familia lui"], "c": 1},
+{"n": 21, "p": 3, "q": "Ce relație de familie exista între Ștefan cel Mare și Vlad Țepeș?", "o": ["erau frați", "erau tată și fiu", "erau verișori primari", "erau bunic și nepot"], "c": 2},
+{"n": 22, "p": 4, "q": "Care era pedeapsa preferată a lui Vlad Țepeș pentru criminali și hoți?", "o": ["închisoarea pe viață în Castelul Bran", "alungarea din țară", "plata unei sume mari de bani", "tragerea în țeapă"], "c": 3},
+{"n": 23, "p": 4, "q": "Ce oraș important apare menționat pentru prima dată într-un document semnat de Vlad Țepeș în 1459?", "o": ["Târgoviște", "București", "Craiova", "Suceava"], "c": 1},
+{"n": 24, "p": 4, "q": "Ce realizare extraordinară a avut Mihai Viteazul în anul 1600?", "o": ["a construit peste 40 de monumente UNESCO", "a învins complet Imperiul Otoman pentru totdeauna", "a unit pentru prima dată cele trei țări române: Țara Românească, Moldova și Transilvania", "a reconstruit toate cetățile de pe Dunăre"], "c": 2, "e": ["Țara Româneacă", "Țara Românească"]},
+{"n": 25, "p": 4, "q": "Ce funcție politică și militară a avut Mihai Viteazul în Oltenia înainte de a fi domnitor?", "o": ["Ban al Craiovei (Bănișor)", "General de armată la Turnul Chindiei", "Negustor simplu de giuvaieruri", "Preot la Mănăstirea Cozia"], "c": 0},
+{"n": 26, "p": 4, "q": "Ce trăsătură fizică deosebită avea Mihai Viteazul pentru acea epocă?", "o": ["era foarte scund și iute la mânie", "avea o înălțime impresionantă de aproximativ 1,90 metri", "avea o problemă gravă de sănătate la picior", "era recunoscut pentru hainele lui turcești"], "c": 1},
+{"n": 27, "p": 4, "q": "Ce este „prispa” la o casă țărănească tradițională în România?", "o": ["un acoperiș din tablă groasă.", "o cameră secretă pentru depozitat grâne.", "o terasă sau un coridor acoperit, situat în fața sau de-a lungul casei.", "o fântână din lemn în curte."], "c": 2},
+{"n": 28, "p": 4, "q": "Cine poartă în mod tradițional „chimirul” (brâul lat din piele)?", "o": ["doar copii mici.", "doar femeile la sărbători.", "doar călugării din mănăstiri.", "bărbații, ca parte a costumului popular românesc."], "c": 3},
+{"n": 29, "p": 4, "q": "Care este simbolul cel mai reprezentativ pictat pe ceramica tradițională de la Horezu?", "o": ["leul", "peștele", "cocoșul", "elefantul"], "c": 2},
+{"n": 30, "p": 5, "q": "Care dintre următoarele preparate este un fel de mâncare tradițional românesc făcut din mălai fiert în apă?", "o": ["mămăliga", "pizza", "sushi", "paste"], "c": 0},
+{"n": 31, "p": 5, "q": "Cum se numește cămașa tradițională românească purtată de femei și bărbați, bogat decorată cu motive cusute manual?", "o": ["tricou", "geacă", "ie", "costum de baie"], "c": 2, "x": "Note: in the lessons the “ie” is described as the women’s blouse, although the question says women and men. “ie” is the only option that fits."},
+{"n": 32, "p": 5, "q": "Ce pregătesc copiii în noaptea de 5 spre 6 decembrie pentru Moș Nicolae?", "o": ["pălăriile pe masă", "pahare cu lapte în grădină", "ghetele sau cizmele curate la ușă sau la fereastră", "cărți în ghiozdan"], "c": 2},
+{"n": 33, "p": 5, "q": "Ce cântă copiii și adulții mergând din casă în casă de Crăciun?", "o": ["balade triste", "imnuri de vară", "serenade", "colinde"], "c": 3},
+{"n": 34, "p": 5, "q": "Ce se întâmplă la ora 12 noaptea, la trecerea dintre ani (de Revelion)?", "o": ["începe un an nou și se aprind artificii", "se plantează flori în curte", "se merge la plajă", "se strâng frunzele uscate"], "c": 0},
+{"n": 35, "p": 5, "q": "Ce culori are șnurul împletit al mărțișorului oferit pe 1 martie?", "o": ["negru și galben", "albastru și maro", "alb și roșu", "verde și portocaliu"], "c": 2},
+{"n": 36, "p": 5, "q": "Ce culoare au în mod tradițional ouăle pregătite pentru Paște în România?", "o": ["verzi deschis", "gri", "roz pal", "roșii"], "c": 3},
+{"n": 37, "p": 5, "q": "În ce zi este sărbătorită Ziua Națională a României?", "o": ["15 Iunie", "1 Decembrie", "1 Mai", "8 Martie"], "c": 1},
+{"n": 38, "p": 6, "q": "Care este prăjitura dulce tradițională făcută de Crăciun și Paște în România?", "o": ["pizza", "hamburgerul", "clătitele simple", "cozonacul"], "c": 3},
+{"n": 39, "p": 6, "q": "În ce anotimp au loc Crăciunul, Moș Nicolae și Boboteaza în România?", "o": ["iarna", "vara", "toamna", "primăvara"], "c": 0},
+{"n": 40, "p": 6, "q": "Cu ce s-a ocupat în principal Mihai Eminescu?", "o": ["pictură și arhitectură", "literatură și poezie", "compoziție muzicală", "sculptură în lemn"], "c": 1},
+{"n": 41, "p": 6, "q": "George Enescu este o personalitate fundamentală din domeniul:", "o": ["sculpturii", "muzicii", "literaturii", "picturii"], "c": 1},
+{"n": 42, "p": 6, "q": "Care dintre următoarele personalități este un reper mondial al sculpturii moderne?", "o": ["Constantin Brâncuși", "Mihai Eminescu", "Ion Creangă", "George Enescu"], "c": 0},
+{"n": 43, "p": 6, "q": "Cum a numit Nicolae Paulescu substanța izolată din pancreas în 1916, care scădea nivelul zahărului din sânge?", "o": ["insulină", "penicilină", "gerovital", "pancreină"], "c": 3},
+{"n": 44, "p": 6, "q": "Ce problemă a rezolvat invenția lui Petrache Poenaru din anul 1827?", "o": ["a creat primul motor pe bază de anhidridă carbonică", "a inventat stiloul cu rezervor de cerneală, făcând scrisul mai rapid și mai curat", "a proiectat cel mai lung pod peste Dunăre", "a sincronizat mitraliera cu elicea avionului"], "c": 1},
+{"n": 45, "p": 7, "q": "Ce proiect științific european foarte important funcționează astăzi la Măgurele, lângă București?", "o": ["cea mai mare stație spațială din Europa", "cel mai puternic laser din lume (proiectul ELI-NP)", "primul institut de geriatrie din lume", "o uzină de rachete cu combustibil lichid"], "c": 1},
+{"n": 46, "p": 7, "q": "Ce știință nouă a creat inginerul Gogu Constantinescu, bazată pe transmiterea energiei prin vibrații în lichide?", "o": ["cibernetica", "geriatria", "sonicitatea", "aerodinamica"], "c": 2},
+{"n": 47, "p": 7, "q": "Ce aspect face celebră „pila Karpen”, inventată de Nicolae Vasilescu-Karpen în prima jumătate a secolului al XX-lea?", "o": ["este prima baterie reîncărcabilă pe bază de litiu-ion din lume.", "folosește apă grea pentru a genera reacții de fuziune la rece.", "generează curent electric exclusiv din radiația solară nocturnă.", "funcționează de zeci de ani fără epuizarea vizibilă a elementelor active, stârnind dezbateri privind principiile termodinamicii."], "c": 3},
+{"n": 48, "p": 7, "q": "Care este teoria revoluționară creată de Gogu Constantinescu, ce permite transmiterea energiei mecanice prin vibrații în medii fluide?", "o": ["sonicitatea.", "magnetohidrodinamica aplicată.", "hidrodinamica turbulentă.", "termodinamica proceselor ireversibile."], "c": 0},
+{"n": 49, "p": 7, "q": "Prin ce s-a remarcat automobilul fără precedent conceput și construit de inginerul Aurel Persu în 1922?", "o": ["avea o formă aerodinamică revoluționară inspirată din natură, cu roțile incluse în interiorul caroseriei.", "era echipat cu primul motor rotativ Wankel din istorie.", "folosea tracțiune magnetică pe șine speciale.", "avea caroseria fabricată integral din sticlă securizată transparentă."], "c": 0},
+{"n": 50, "p": 7, "q": "Ce sunt „ribozomii”, descoperiți de laureatul Premiului Nobel George Emil Palade?", "o": ["paraziți microscopici care distrug globulele roșii", "particule microscopice din celulă unde sunt sintetizate proteinele", "baterii electrice care nu se opresc niciodată", "substanțe chimice folosite la rafinarea petrolului"], "c": 1}
+];
+const Q=new Map(BANCO.map(q=>[q.n,q])), IDS=BANCO.map(q=>q.n), TOTAL=IDS.length;
+const CLAVE="test-rumano-v1", FOLDER_MAX=8;
+const REF=/todas las anteriores|ninguna|ambas|[a-d] y [a-d]\b|toate (cele|variantele|răspunsurile)|nici(unul|una|o variantă)|niciun|ambele|amândou|[a-d] și [a-d]\b|(all|none) of the|both /i;
+
+/* ---------- Azar ---------- */
+function azar(n){ // entero uniforme en [0,n), sin sesgo de módulo
+  const lim=Math.floor(2**32/n)*n,b=new Uint32Array(1);
+  do crypto.getRandomValues(b); while(b[0]>=lim);
+  return b[0]%n;
+}
+function barajar(a){ // Fisher-Yates
+  a=a.slice();
+  for(let i=a.length-1;i>0;i--){const j=azar(i+1);[a[i],a[j]]=[a[j],a[i]]}
+  return a;
+}
+
+/* ---------- Estado ---------- */
+const nuevo=()=>({v:1,size:8,rule:2,deck:barajar(IDS),last:[],folder:{},fSeen:[],fLast:null,fPrev:[],hist:[],cur:null,res:null});
+let guardaOK=true;
+function sanear(d){ // reconstruye el estado aceptando solo valores válidos
+  if(!d||typeof d!=="object"||d.v!==1||!Array.isArray(d.deck)||!d.folder||typeof d.folder!=="object")throw Error("formato");
+  const ids=a=>Array.isArray(a)?[...new Set(a.filter(i=>Q.has(i)))]:[];
+  const ent=(x,min)=>Number.isInteger(x)&&x>=min?x:min;
+  const resp=a=>[0,1,2,3].includes(a)?a:null;
+  const items=t=>t&&Array.isArray(t.items)?t.items.filter(i=>i&&Q.has(i.id)):[];
+  const s=nuevo();
+  if([7,8,9].includes(d.size))s.size=d.size;
+  if([1,2].includes(d.rule))s.rule=d.rule;
+  s.deck=ids(d.deck);s.last=ids(d.last);s.fSeen=ids(d.fSeen);s.fPrev=ids(d.fPrev);s.fLast=Q.has(d.fLast)?d.fLast:null;
+  for(const id of IDS){const f=d.folder[id];if(f)s.folder[id]={t:ent(f.t,1),r:ent(f.r,0)}}
+  if(Array.isArray(d.hist))s.hist=d.hist.filter(h=>h&&[h.f,h.ok,h.ko,h.nu].every(x=>Number.isInteger(x)&&x>=0)).map(h=>({f:h.f,k:h.k==="f"?"f":"n",ok:h.ok,ko:h.ko,nu:h.nu}));
+  let it=items(d.cur);
+  if(it.length)s.cur={k:d.cur.k==="f"?"f":"n",pos:Math.min(ent(d.cur.pos,0),it.length-1),items:it.map(i=>({id:i.id,ans:resp(i.ans),ord:Array.isArray(i.ord)&&[...i.ord].sort().join()==="0,1,2,3"?i.ord.slice():[0,1,2,3]}))};
+  it=items(d.res);
+  if(it.length)s.res={k:d.res.k==="f"?"f":"n",items:it.map(i=>({id:i.id,ans:resp(i.ans)})),fuera:ids(d.res.fuera)};
+  return s;
+}
+function cargar(){
+  let t=null;
+  try{t=localStorage.getItem(CLAVE)}catch(e){guardaOK=false}
+  if(t)try{return sanear(JSON.parse(t))}catch(e){}
+  return nuevo();
+}
+function guardar(){try{localStorage.setItem(CLAVE,JSON.stringify(S));guardaOK=true}catch(e){guardaOK=false}}
+let S=cargar();
+
+/* ---------- Selección de preguntas ---------- */
+function sacarNormal(n){
+  let pick;
+  if(S.deck.length>=n)pick=S.deck.splice(0,n);
+  else{ // fin de vuelta: sobrantes + mazo nuevo, con sobrantes y test anterior al final
+    const resto=S.deck, fuera=new Set([...resto,...S.last]);
+    const mazo=[...barajar(IDS.filter(i=>!fuera.has(i))),...barajar([...fuera])];
+    pick=[...resto,...mazo.splice(0,n-resto.length)];
+    S.deck=mazo;
+  }
+  S.last=pick.slice();
+  return barajar(pick);
+}
+function sacarFalladas(){
+  const todas=Object.keys(S.folder).map(Number), n=Math.min(FOLDER_MAX,todas.length), vistas=new Set(S.fSeen), ult=new Set(S.fPrev);
+  const antes=a=>[...a.filter(i=>!ult.has(i)),...a.filter(i=>ult.has(i))]; // las del intento anterior, al final
+  let pick=antes(barajar(todas.filter(i=>!vistas.has(i)))).slice(0,n);
+  if(pick.length<n){ // vuelta completa a la carpeta: se rellena evitando el intento anterior si se puede
+    const ya=new Set(pick), extra=antes(barajar(todas.filter(i=>!ya.has(i)))).slice(0,n-pick.length);
+    pick=[...pick,...extra];S.fSeen=extra;
+  }else S.fSeen=[...S.fSeen,...pick];
+  pick=barajar(pick);
+  if(pick.length>1&&pick[0]===S.fLast){const j=1+azar(pick.length-1);[pick[0],pick[j]]=[pick[j],pick[0]]}
+  S.fLast=pick[pick.length-1];S.fPrev=pick.slice();
+  return pick;
+}
+const ordenOpciones=q=>q.o.some(o=>REF.test(o))?[0,1,2,3]:barajar([0,1,2,3]);
+function empezar(k){
+  const ids=k==="f"?sacarFalladas():sacarNormal(S.size);
+  S.cur={k,pos:0,items:ids.map(id=>({id,ans:null,ord:ordenOpciones(Q.get(id))}))};
+  guardar();ir("test");
+}
+function corregir(){
+  const h={f:Date.now(),k:S.cur.k,ok:0,ko:0,nu:0}, fuera=[];
+  for(const {id,ans} of S.cur.items){
+    const f=S.folder[id];
+    if(ans===null){h.nu++;continue}
+    if(ans===Q.get(id).c){
+      h.ok++;
+      if(f&&++f.r>=S.rule){delete S.folder[id];fuera.push(id)}
+    }else{
+      h.ko++;
+      if(f){f.t++;f.r=0}else S.folder[id]={t:1,r:0};
+    }
+  }
+  S.hist.push(h);
+  S.res={k:S.cur.k,items:S.cur.items.map(({id,ans})=>({id,ans})),fuera};
+  S.cur=null;filtro="todas";guardar();ir("res");
+}
+
+/* ---------- Instalación ---------- */
+const UA=navigator.userAgent, IOS=/iPhone|iPad|iPod/.test(UA)||(/Mac/.test(UA)&&navigator.maxTouchPoints>1), ANDROID=/Android/.test(UA), MOVIL=IOS||ANDROID;
+const INSTALADA=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+let aviso=null, hecho=false; // aviso = diálogo de instalación que ofrece el navegador
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();aviso=e;if(vista==="instalar"||vista==="home")pintar()});
+addEventListener("appinstalled",()=>{aviso=null;hecho=true;if(vista==="instalar"||vista==="home")pintar()});
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+if(INSTALADA&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+
+/* ---------- Interfaz ---------- */
+const $=s=>document.querySelector(s), app=$("#app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const ro=s=>`<span lang="ro" translate="no">${esc(s)}</span>`;
+const L="abcd", pct=(a,b)=>(b?Math.round(a/b*1000)/10:0).toLocaleString("es-ES"), pl=(n,s)=>n+" "+s+(n===1?"":"s");
+let vista=MOVIL&&!INSTALADA&&!S.hist.length&&!S.cur?"instalar":"home", filtro="todas";
+function ir(v){vista=v;pintar();scrollTo(0,0);const h=app.querySelector("h1");if(h)h.focus({preventScroll:true})}
+function pintar(){
+  $("#salir").hidden=vista==="home";
+  app.innerHTML=(guardaOK?"":'<div class="aviso">El navegador no permite guardar aquí: el progreso se perderá al cerrar. Expórtalo antes de salir.</div>')+VISTAS[vista]();
+}
+function preguntar(t,p,si,no="Cancelar"){
+  return new Promise(r=>{
+    const d=$("#dlg");$("#dt").textContent=t;$("#dp").textContent=p;$("#ds").textContent=si;$("#dn").textContent=no||"";$("#dn").hidden=!no;
+    let v=false;$("#ds").onclick=()=>{v=true;d.close()};$("#dn").onclick=()=>d.close();
+    d.onclose=()=>r(v);d.showModal();
+  });
+}
+const seg=(acc,ops,act,label)=>`<div class="seg" role="group" aria-label="${label}">${ops.map(([v,t])=>`<button data-a="${acc}" data-v="${v}" aria-pressed="${v===act}">${t}</button>`).join("")}</div>`;
+const meta=(q,ex="")=>`<div class="meta"><span>Pregunta ${q.n} del PDF, página ${q.p}</span>${ex}</div><p class="tq">${ro(q.q)}</p>`;
+const nota=q=>(q.e?`<p class="nota pdf">Errata corregida en c). El PDF pone «${ro(q.e[0])}»; lo correcto es «${ro(q.e[1])}».</p>`:"")+(q.x?`<p class="nota pdf">Nota del PDF: <span lang="en" translate="no">${esc(q.x)}</span></p>`:'<p class="nota">Sin explicación en el PDF</p>');
+const sol=q=>`<p class="sol ok"><small>✓ Respuesta correcta</small>${ro(L[q.c]+") "+q.o[q.c])}</p>`;
+
+const VISTAS={
+instalar(){
+  const pasos=IOS?`<ol class="pasos"><li>Abre este enlace en <b>Safari</b>.</li><li>Pulsa <b>Compartir</b> (cuadrado con una flecha hacia arriba). Si no lo ves, está en el botón de los <b>tres puntos</b>, junto a la dirección.</li><li>Baja y elige <b>Añadir a pantalla de inicio</b>.</li><li>Deja activado <b>Abrir como app web</b>, si aparece, y pulsa <b>Añadir</b>.</li></ol>`
+    :ANDROID?`<ol class="pasos"><li>Abre este enlace en <b>Chrome</b>.</li><li>Pulsa el menú de los <b>tres puntos</b>, arriba a la derecha.</li><li>Elige <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>, y confirma.</li></ol>`
+    :'<p>Abre este mismo enlace en el móvil y te saldrán los pasos para instalarla.</p>';
+  return `<h1 tabindex="-1" style="text-align:center">Instala Test de Rumano</h1><section class="caja inst"><img src="icon-192.png" alt="">
+  ${hecho?"<p><b>Instalada.</b> Ábrela desde el icono de tu pantalla de inicio.</p>":aviso?'<button class="pri gordo" data-a="instala">Instalar la app</button><p class="gris" style="margin-top:12px">Funciona sin conexión. Tu progreso se guarda solo en este dispositivo.</p>'
+    :pasos+`<p class="gris">Funciona sin conexión y tu progreso se guarda solo en este dispositivo.${IOS?" Instálala antes de empezar: lo que hagas en Safari no pasa a la app.":""}</p>`}</section>
+  <button data-a="inicio" style="width:100%">Usar sin instalar</button>`;
+},
+home(){
+  const nor=S.hist.filter(h=>h.k==="n"), ok=nor.reduce((a,h)=>a+h.ok,0), tot=nor.reduce((a,h)=>a+h.ok+h.ko+h.nu,0);
+  const nf=Object.keys(S.folder).length, vis=TOTAL-S.deck.length, nF=S.hist.length-nor.length;
+  const c=S.cur, hechas=c?c.items.filter(i=>i.ans!==null).length:0;
+  return `<h1 tabindex="-1">Romanian Culture and Civilisation</h1>
+  ${c?`<section class="caja"><h2>Tienes un test a medias</h2><p class="gris">${c.k==="f"?"Test de falladas":"Test normal"}, ${hechas} de ${c.items.length} respondidas.</p>
+  <div class="fila"><button class="pri" data-a="seguir">Continuar test</button><button class="peligro" data-a="abandonar">Abandonar</button></div></section>`:""}
+  <section class="caja"><button class="pri gordo" data-a="normal">Hacer test (${S.size} preguntas)</button>
+  <div class="fila sep" style="margin:12px 0 18px"><span class="gris">Preguntas por test</span>${seg("size",[[7,"7"],[8,"8"],[9,"9"]],S.size,"Preguntas por test")}</div>
+  <button class="sec" data-a="carpeta">Carpeta de preguntas falladas (${nf})</button></section>
+  <section class="caja"><h2>Tu progreso</h2><dl class="datos">
+  <div><dt>${S.hist.length===1?"test completado":"tests completados"}${nF?` (${nF} de falladas)`:""}</dt><dd>${S.hist.length}</dd></div>
+  <div><dt>media de aciertos${nF?" en tests normales":""}</dt><dd>${tot?pct(ok,tot)+" %":"–"}</dd></div>
+  <div><dt>por salir en esta vuelta</dt><dd>${S.deck.length}</dd></div></dl>
+  <div class="barra" style="margin-top:16px"><i style="width:${vis/TOTAL*100}%"></i></div><p class="gris" style="margin:0">${vis} / ${TOTAL} vistas en este ciclo</p></section>
+  ${S.hist.length?`<section class="caja"><details><summary>Últimos resultados</summary><table><tr><th>Fecha</th><th>Test</th><th>Aciertos</th></tr>${S.hist.slice(-10).reverse().map(h=>`<tr><td>${new Date(h.f).toLocaleString("es-ES",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</td><td>${h.k==="f"?"Falladas":"Normal"}</td><td>${h.ok} / ${h.ok+h.ko+h.nu}</td></tr>`).join("")}</table></details>${S.res?'<button data-a="verres" style="margin-top:14px">Ver última corrección</button>':""}</section>`:""}
+  <div class="fila"><button data-a="exportar">Exportar progreso</button><button data-a="importar">Importar progreso</button><button data-a="compartir">Compartir la app</button>${INSTALADA||hecho?"":'<button data-a="verinst">Instalar</button>'}</div>`;
+},
+test(){
+  const c=S.cur, n=c.items.length, it=c.items[c.pos], q=Q.get(it.id), r=c.items.filter(i=>i.ans!==null).length;
+  return `<div class="test"><div class="cab"><div class="fila sep"><h1 tabindex="-1" style="margin:0">Pregunta ${c.pos+1}</h1><span>Respondidas <b>${r} / ${n}</b></span></div>
+  <div class="barra" role="progressbar" aria-label="Preguntas respondidas" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${r}"><i style="width:${r/n*100}%"></i></div></div>
+  <section class="caja"><p class="enun">${ro(q.q)}</p>
+  ${it.ord.map((o,i)=>`<button class="op" data-a="resp" data-v="${o}" aria-pressed="${it.ans===o}"><b>${"ABCD"[i]}</b>${ro(q.o[o])}</button>`).join("")}
+  <div class="fila sep nav" style="margin-top:8px"><button data-a="pos" data-v="${c.pos-1}" ${c.pos?"":"disabled"}>Anterior</button><button data-a="pos" data-v="${c.pos+1}" ${c.pos<n-1?"":"disabled"}>Siguiente</button></div></section>
+  <aside class="caja"><div class="cuad">${c.items.map((x,i)=>`<button data-a="pos" data-v="${i}" class="${x.ans!==null?"r":""}" ${i===c.pos?'aria-current="true"':""} aria-label="Pregunta ${i+1}, ${x.ans!==null?"respondida":"pendiente"}">${i+1}</button>`).join("")}</div>
+  <div class="ley"><span><i style="background:#fff"></i>Pendiente</span><span><i style="background:var(--azul)"></i>Respondida</span><span><i style="border-color:#f2a900;border-width:3px"></i>Actual</span></div>
+  <button class="pri" style="width:100%" data-a="fin">Finalizar y corregir test</button></aside></div>`;
+},
+res(){
+  const R=S.res, n=R.items.length, est=i=>i.ans===null?"nu":i.ans===Q.get(i.id).c?"ok":"ko";
+  const cu={ok:0,ko:0,nu:0};R.items.forEach(i=>cu[est(i)]++);
+  const ver=R.items.map((i,k)=>[i,k,est(i)]).filter(x=>filtro==="todas"||x[2]===filtro);
+  const hayF=Object.keys(S.folder).length;
+  return `<h1 tabindex="-1">Resultado del test${R.k==="f"?" de falladas":""}</h1>
+  <div class="marc"><div class="ok"><strong>${cu.ok} <span>(${pct(cu.ok,n)} %)</span></strong>Preguntas acertadas</div><div class="ko"><strong>${cu.ko} <span>(${pct(cu.ko,n)} %)</span></strong>Preguntas falladas</div>${cu.nu?`<div class="nu"><strong>${cu.nu} <span>(${pct(cu.nu,n)} %)</span></strong>Sin responder</div>`:""}</div>
+  ${R.fuera.length?`<p>${R.fuera.length===1?"Ha salido 1 pregunta":"Han salido "+R.fuera.length+" preguntas"} de la carpeta de falladas.</p>`:""}
+  <div class="fila" style="margin-bottom:20px">${R.k==="f"&&hayF?'<button class="pri" data-a="falladas">Repetir con las falladas</button>':`<button class="pri" data-a="normal">Hacer otro test (${S.size} preguntas)</button>`}<button data-a="carpeta">Carpeta de falladas (${hayF})</button></div>
+  <div class="fila sep" style="margin-bottom:8px"><h2 style="margin:0">Corrección</h2>${seg("filtro",[["todas","Todas"],["ko","Solo falladas"],["ok","Solo acertadas"]],filtro,"Filtrar")}</div>
+  <p class="gris">Aquí las opciones salen en el orden y con las letras del PDF; en el test estaban barajadas.</p>
+  ${ver.map(([i,k,e])=>{const q=Q.get(i.id);return `<article class="caja">${meta(q,`<b class="${e==="ok"?"v":e==="ko"?"x":""}">${k+1}. ${{ok:"Acertada",ko:"Fallada",nu:"Sin responder"}[e]}</b>`)}
+  <ul class="lista">${q.o.map((o,j)=>`<li class="${j===i.ans?e:""}">${j===i.ans?`<small>${e==="ok"?"✓ Tu respuesta, correcta":"✗ Tu respuesta"}</small>`:""}${ro(L[j]+") "+o)}</li>`).join("")}</ul>
+  ${e==="ok"?"":sol(q)}${nota(q)}</article>`}).join("")||'<p class="caja">No hay preguntas en este filtro.</p>'}`;
+},
+carpeta(){
+  const ids=Object.keys(S.folder).map(Number).sort((a,b)=>S.folder[b].t-S.folder[a].t||a-b), n=ids.length;
+  return `<h1 tabindex="-1">Carpeta de preguntas falladas (${n})</h1>
+  <section class="caja">${n?`<button class="pri gordo" data-a="falladas">Hacer test solo con las falladas</button><p class="gris" style="margin:8px 0 16px">${n>FOLDER_MAX?`Tandas de ${FOLDER_MAX}, sin repetir hasta dar la vuelta a la carpeta.`:`Saldrá${n===1?" 1 pregunta":"n las "+n+" preguntas"}.`}</p>`:"<p>No hay preguntas falladas. Las que falles en cualquier test aparecerán aquí.</p>"}
+  <div class="fila sep"><span>Una pregunta sale de la carpeta al acertarla</span>${seg("rule",[[1,"1 vez"],[2,"2 veces seguidas"]],S.rule,"Cuándo sale una pregunta de la carpeta")}</div></section>
+  ${ids.map(id=>{const q=Q.get(id),f=S.folder[id];return `<article class="caja">${meta(q,`<b class="x">Fallada ${f.t===1?"1 vez":f.t+" veces"}</b>`)}${sol(q)}${nota(q)}
+  <div class="fila sep" style="margin-top:12px"><span class="gris">${S.rule===2&&f.r?"Acertada 1 vez, falta otra seguida":""}</span><button data-a="quitar" data-v="${id}" aria-label="Quitar la pregunta ${id} de la carpeta">Quitar</button></div></article>`}).join("")}
+  ${n?'<button class="peligro" data-a="vaciar">Vaciar carpeta</button>':""}`;
+}};
+
+async function lanzar(k){
+  if(S.cur&&!await preguntar("Tienes un test a medias","Si empiezas otro, se abandona sin corregir y sus preguntas cuentan como vistas en este ciclo.","Empezar otro"))return;
+  empezar(k);
+}
+const ACC={
+  inicio:()=>ir("home"), verinst:()=>ir("instalar"),
+  async instala(){const a=aviso;if(!a)return;aviso=null;a.prompt();await a.userChoice.catch(()=>{});pintar()},
+  async compartir(){
+    const url=location.origin+location.pathname;
+    try{
+      if(navigator.share)await navigator.share({title:"Test de Rumano",url});
+      else{await navigator.clipboard.writeText(url);preguntar("Enlace copiado",url,"Entendido",null)}
+    }catch(e){if(e.name!=="AbortError")preguntar("Comparte este enlace",url,"Entendido",null)}
+  },
+  normal:()=>lanzar("n"), falladas:()=>lanzar("f"), seguir:()=>ir("test"), carpeta:()=>ir("carpeta"), verres:()=>{filtro="todas";ir("res")},
+  async abandonar(){if(await preguntar("¿Abandonar el test?","No se corregirá y sus preguntas cuentan como vistas en este ciclo.","Abandonar")){S.cur=null;guardar();ir("home")}},
+  size(v){S.size=+v;guardar();pintar()}, rule(v){S.rule=+v;guardar();pintar()}, filtro(v){filtro=v;pintar()},
+  resp(v){S.cur.items[S.cur.pos].ans=+v;guardar();pintar()},
+  pos(v){S.cur.pos=+v;guardar();ir("test")},
+  async fin(){
+    const p=S.cur.items.filter(i=>i.ans===null).length;
+    if(p&&!await preguntar(p===1?"Queda 1 pregunta sin responder":`Quedan ${p} preguntas sin responder`,"Si corriges ahora, no sumarán como aciertos ni como fallos.","Corregir igualmente","Seguir con el test"))return;
+    corregir();
+  },
+  quitar(v){delete S.folder[v];guardar();pintar()},
+  async vaciar(){if(await preguntar("¿Vaciar la carpeta?",`Se quitarán ${pl(Object.keys(S.folder).length,"pregunta")} con sus contadores. No se puede deshacer.`,"Vaciar carpeta")){S.folder={};S.fSeen=[];guardar();ir("carpeta")}},
+  async exportar(){
+    const f=new File([JSON.stringify(S,null,1)],"progreso-test-rumano.json",{type:"application/json"});
+    if(IOS&&navigator.canShare&&navigator.canShare({files:[f]})){ // en la app instalada del iPhone, descargar no es fiable
+      try{await navigator.share({files:[f]});return}catch(e){if(e.name==="AbortError")return}
+    }
+    const a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:"application/json"}));
+    a.href=u;a.download="progreso-test-rumano.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
+  },
+  importar(){$("#fich").click()}
+};
+app.addEventListener("click",e=>{
+  const b=e.target.closest("[data-a]");if(!b||b.disabled)return;
+  const {a,v}=b.dataset;ACC[a](v);
+  if(["resp","size","rule","filtro"].includes(a))app.querySelector(`[data-a="${a}"][data-v="${v}"]`)?.focus({preventScroll:true});
+});
+$("#salir").onclick=()=>ir("home");
+$("#fich").onchange=async e=>{
+  const f=e.target.files[0];e.target.value="";if(!f)return;
+  let s;try{s=sanear(JSON.parse(await f.text()))}catch(x){return void preguntar("No se ha importado nada","Ese archivo no es un progreso exportado desde esta aplicación. Tu progreso sigue igual.","Entendido",null)}
+  if(await preguntar("¿Importar este progreso?",`Contiene ${pl(s.hist.length,"test")} y ${pl(Object.keys(s.folder).length,"pregunta")} en la carpeta. Sustituye a tu progreso actual.`,"Importar")){S=s;guardar();ir("home")}
+};
+addEventListener("storage",e=>{if(e.key===CLAVE&&e.newValue){S=cargar();ir("home")}}); // otra pestaña ha guardado
+guardar();pintar();
+</script>
+</body>
+</html>
