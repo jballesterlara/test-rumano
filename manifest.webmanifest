@@ -1,0 +1,30 @@
+{
+ "name": "Test de Rumano",
+ "short_name": "Test Rumano",
+ "description": "50 preguntas tipo test de cultura y civilización rumana.",
+ "lang": "es",
+ "id": "/test-rumano/",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f1f4f8",
+ "theme_color": "#0b4a94",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
