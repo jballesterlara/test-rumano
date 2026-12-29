@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Test de Rumano</title>
-<meta name="description" content="50 preguntas tipo test de cultura y civilización rumana, en tandas de 8.">
+<meta name="description" content="50 preguntas tipo test de cultura y civilización rumana.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0b4a94">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Test Rumano">
@@ -15,84 +15,95 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>
-:root{--azul:#0b4a94;--azul-osc:#073569;--azul-cl:#e6eef8;--fondo:#f1f4f8;--texto:#16202c;--gris:#566375;--borde:#cbd4df;
---verde:#14702f;--verde-cl:#e4f4e8;--rojo:#b3201d;--rojo-cl:#fdeaea;--ambar:#7a4d00}
+:root{--azul:#0b4a94;--azul-osc:#073569;--azul-cl:#edf3fb;--texto:#17202b;--gris:#5a6573;--borde:#e3e7ed;--suave:#f4f6f9;
+--verde:#14702f;--verde-cl:#ebf7ee;--rojo:#b3201d;--rojo-cl:#fdf0ef;--ambar:#7a4d00;
+--bandera:linear-gradient(90deg,#0b4a94 0 33.33%,#fcd116 33.33% 66.66%,#ce1126 66.66%)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--fondo);color:var(--texto);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-header{background:var(--azul);color:#fff}
-header div{max-width:960px;margin:auto;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:70px}
-header b{font-size:1.1rem}
-main{max-width:960px;margin:auto;padding:20px 16px 48px}
-h1{font-size:1.5rem;line-height:1.25;margin:0 0 14px}h1:focus{outline:0}
-h2{font-size:1.1rem;margin:0 0 10px}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--texto);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header,main{max-width:640px;margin:auto;padding:0 20px}
+header{padding-top:12px}
+main{padding-top:16px;padding-bottom:56px}
+h1{font-size:1.6rem;line-height:1.2;letter-spacing:-.015em;margin:0 0 20px;text-wrap:balance}h1:focus{outline:0}
+h2{font-size:1.08rem;margin:0 0 10px}
 p{margin:0 0 12px}
 .gris{color:var(--gris);font-size:.92rem}
-.caja{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:18px;margin-bottom:16px}
-button{font:inherit;color:inherit;cursor:pointer;min-height:46px;border-radius:8px;border:1.5px solid var(--borde);background:#fff;padding:9px 16px;font-weight:600}
-button:hover:not(:disabled){border-color:var(--azul)}
-button:focus-visible,summary:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+.caja{padding:24px 0;border-top:1px solid var(--borde)}
+h1+.caja{border-top:0;padding-top:4px}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px;border-radius:12px;border:0;background:var(--suave);padding:10px 18px;font-weight:600}
+button:hover:not(:disabled){background:#e9edf3}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
 button:disabled{opacity:.45;cursor:default}
-.pri{background:var(--azul);border-color:var(--azul);color:#fff}.pri:hover:not(:disabled){background:var(--azul-osc)}
-.gordo{width:100%;font-size:1.2rem;min-height:64px}
-.sec{width:100%;min-height:56px;color:var(--azul);border-color:var(--azul)}
+.pri{background:var(--azul);color:#fff}.pri:hover:not(:disabled){background:var(--azul-osc)}
+.gordo{width:100%;font-size:1.15rem;min-height:62px}
+.sec{width:100%;min-height:58px;background:var(--azul-cl);color:var(--azul)}.sec:hover:not(:disabled){background:#dfe9f7}
+.liso{background:none;color:var(--gris)}
 .peligro{color:var(--rojo)}
-header button{background:transparent;color:#fff;border-color:#ffffff80}header button:hover:not(:disabled){border-color:#fff}
+#salir{background:none;color:var(--azul);padding:10px 0}
+#salir::before{content:"";display:inline-block;width:9px;height:9px;border:solid;border-width:0 0 2.5px 2.5px;transform:rotate(45deg);margin:0 8px 1px 3px}
 .fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .sep{justify-content:space-between}
-.seg{display:inline-flex;border:1.5px solid var(--borde);border-radius:8px;overflow:hidden;background:#fff}
-.seg button{border:0;border-radius:0;min-width:46px}.seg button+button{border-left:1.5px solid var(--borde)}
-.seg button[aria-pressed=true]{background:var(--azul);color:#fff}
-.seg button:focus-visible{outline-offset:-4px}
-.datos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0}
+.seg{display:inline-flex;border-radius:12px;padding:3px;background:var(--suave)}
+.seg button{background:none;min-width:46px;min-height:44px;padding:8px 13px;border-radius:9px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--azul);box-shadow:0 1px 3px #17202b2e}
+.inicio{display:grid;gap:12px;padding-top:7vh}
+.inicio h1{font-size:2.15rem;margin:0 0 5vh}
+.medias{background:var(--azul-cl);border-radius:16px;padding:18px;margin-bottom:20px}.medias p{margin-bottom:14px}
+.num{margin:0;font-size:1.15rem;font-weight:600}.num output{font-size:3.4rem;font-weight:700;line-height:1;letter-spacing:-.03em;margin-right:8px;font-variant-numeric:tabular-nums}
+.desl{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.desl button{flex:none;width:48px;padding:0;font-size:1.5rem;line-height:1;border-radius:50%}
+.desl input{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:48px;margin:0;background:none;cursor:pointer;border-radius:12px;touch-action:pan-y}
+.desl input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,transparent var(--p),#dfe4ea var(--p)),var(--bandera)}
+.desl input::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,transparent var(--p),#dfe4ea var(--p)),var(--bandera)}
+.desl input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:#fff;border:0;box-shadow:0 1px 6px #17202b59}
+.desl input::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#fff;border:0;box-shadow:0 1px 6px #17202b59}
+.datos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 14px;margin:0}
 .datos div{display:flex;flex-direction:column}
-.datos dt{color:var(--gris);font-size:.88rem;order:2}.datos dd{margin:0;font-size:1.7rem;font-weight:700;line-height:1.2}
-.barra{height:10px;border-radius:5px;background:#dbe2ea;overflow:hidden;margin:8px 0}
-.barra i{display:block;height:100%;background:var(--azul)}
-.test{display:grid;gap:16px}
-.test .caja{margin:0}
-.enun{font-size:1.3rem;line-height:1.4;font-weight:650;margin:0 0 18px;overflow-wrap:anywhere}
-.op{display:flex;gap:14px;align-items:center;width:100%;text-align:left;min-height:62px;margin-bottom:10px;font-weight:500;font-size:1.08rem;padding:10px 14px}
-.op b{flex:none;width:36px;height:36px;border-radius:6px;display:grid;place-items:center;background:var(--azul-cl);color:var(--azul)}
-.op[aria-pressed=true]{border-color:var(--azul);background:var(--azul-cl);box-shadow:inset 0 0 0 1px var(--azul)}
-.op[aria-pressed=true] b{background:var(--azul);color:#fff}
-.cuad{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;margin-bottom:12px}
-.cuad button{padding:0}
-.cuad .r{background:var(--azul);color:#fff;border-color:var(--azul)}
-.cuad [aria-current]{box-shadow:0 0 0 3px #f2a900;border-color:#fff}
-.ley{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.85rem;color:var(--gris);margin-bottom:14px}
-.ley i{display:inline-block;width:13px;height:13px;border-radius:3px;border:1.5px solid var(--borde);vertical-align:-1px;margin-right:5px}
-.marc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
-.marc div{border-radius:10px;padding:14px 16px;border:1.5px solid}
-.marc strong{display:block;font-size:2.1rem;line-height:1.15}.marc span{font-size:1.25rem;white-space:nowrap}
-.ok{background:var(--verde-cl);color:var(--verde);border-color:var(--verde)!important}
-.ko{background:var(--rojo-cl);color:var(--rojo);border-color:var(--rojo)!important}
-.nu{background:#fff;color:var(--gris);border-color:var(--borde)!important}
+.datos dt{color:var(--gris);font-size:.88rem;line-height:1.35;order:2}.datos dd{margin:0;font-size:1.7rem;font-weight:700;line-height:1.25}
+.barra{height:6px;border-radius:3px;background:#dfe4ea;overflow:hidden;margin:12px 0 26px}
+.barra i{display:block;height:100%;background:var(--bandera);clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.cab{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.cab h1{margin:0;font-size:1.15rem;letter-spacing:0}
+.enun{font-size:1.4rem;line-height:1.35;font-weight:650;letter-spacing:-.01em;margin:0 0 22px;overflow-wrap:anywhere}
+.op{display:flex;gap:14px;align-items:center;width:100%;text-align:left;min-height:62px;margin-bottom:10px;font-weight:500;font-size:1.06rem;line-height:1.35;padding:12px 18px;border-radius:14px}
+.op b{flex:none;width:1em;color:var(--azul)}
+.op[aria-pressed=true]{background:var(--azul)!important;color:#fff}.op[aria-pressed=true] b{color:#fff}
+.nav{margin:18px 0 28px}.nav button{flex:1}
+.mapa{border-top:1px solid var(--borde);padding-top:16px;display:grid;gap:12px}
+.cuad{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
+.cuad button{padding:0;min-height:44px;border-radius:10px;font-weight:500}
+.cuad .r{background:var(--azul-cl);color:var(--azul);font-weight:700}
+.cuad [aria-current]{box-shadow:inset 0 0 0 2px var(--azul)}
+.marc{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:18px}
+.marc div{border-radius:14px;padding:16px 18px}
+.marc strong{display:block;font-size:2.1rem;line-height:1.2}.marc span{font-size:1.05rem;font-weight:600;white-space:nowrap}
+.ok{background:var(--verde-cl);color:var(--verde)}
+.ko{background:var(--rojo-cl);color:var(--rojo)}
+.nu{background:var(--suave);color:var(--gris)}
 .meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:.88rem;color:var(--gris);margin-bottom:8px}
 .meta b.v{color:var(--verde)}.meta b.x{color:var(--rojo)}
-.tq{font-weight:650;margin:0 0 10px;font-size:1.08rem;overflow-wrap:anywhere}
+.tq{font-weight:650;margin:0 0 10px;font-size:1.08rem;line-height:1.4;overflow-wrap:anywhere}
 .lista{list-style:none;margin:0 0 12px;padding:0}
-.lista li{padding:7px 12px;border:1.5px solid transparent;border-radius:7px;overflow-wrap:anywhere}
-.lista small{display:block;font-weight:700}
-.sol{border:1.5px solid;border-radius:7px;padding:10px 12px;margin:0 0 10px;overflow-wrap:anywhere}
-.sol small{display:block;font-weight:700}
+.lista li{padding:7px 0;overflow-wrap:anywhere}
+.lista li.ok,.lista li.ko{padding:10px 14px;margin:4px 0;border-radius:10px}
+.lista small,.sol small{display:block;font-weight:700}
+.sol{border-radius:10px;padding:10px 14px;margin:0 0 10px;overflow-wrap:anywhere}
 .nota{font-size:.9rem;color:var(--gris);margin:0;overflow-wrap:anywhere}
 .nota.pdf{color:var(--ambar)}
-.aviso{background:#fff6de;border:1px solid #e5c36a;border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:.93rem}
+.aviso{background:#fff6de;border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:.93rem}
 details table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.93rem}
-details td,details th{text-align:left;padding:7px 4px;border-top:1px solid var(--borde)}
-summary{cursor:pointer;font-weight:600}
-dialog{border:0;border-radius:12px;padding:22px;max-width:430px;width:calc(100% - 32px);color:inherit;box-shadow:0 10px 40px #0005}
-dialog::backdrop{background:#0b1a2c99}
+details td,details th{text-align:left;padding:8px 4px;border-top:1px solid var(--borde)}
+summary{cursor:pointer;font-weight:600;padding:8px 0}
+dialog{border:0;border-radius:18px;padding:24px;max-width:430px;width:calc(100% - 40px);color:inherit;box-shadow:0 10px 40px #0004}
+dialog::backdrop{background:#0b1a2c80}
 dialog .fila{justify-content:flex-end;margin-top:18px}
-@media(min-width:800px){.test{grid-template-columns:1fr 270px;align-items:start}.test>.cab{grid-column:1/-1}}
-@media(max-width:480px){.datos dd{font-size:1.35rem}.enun{font-size:1.18rem}.nav button{flex:1}}
-@media(prefers-reduced-motion:no-preference){.barra i{transition:width .2s}}
+@media(max-width:480px){.datos dd{font-size:1.4rem}.enun{font-size:1.25rem}}
+@media(prefers-reduced-motion:no-preference){.barra i{transition:clip-path .2s}}
 .inst{text-align:center}.inst img{width:96px;height:96px;border-radius:22px;display:block;margin:6px auto 14px}
 .pasos{text-align:left;padding-left:1.4em;margin:0 0 14px}.pasos li{margin-bottom:10px}
 </style>
 </head>
 <body>
-<header><div><b>Test de Rumano</b><button id="salir" hidden>Inicio</button></div></header>
+<header hidden><button id="salir">Inicio</button></header>
 <main id="app"></main>
 <dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><p id="dp"></p><div class="fila"><button id="dn"></button><button id="ds" class="pri"></button></div></dialog>
 <input type="file" id="fich" accept=".json,application/json" hidden>
@@ -152,7 +163,7 @@ const BANCO=[
 {"n": 50, "p": 7, "q": "Ce sunt „ribozomii”, descoperiți de laureatul Premiului Nobel George Emil Palade?", "o": ["paraziți microscopici care distrug globulele roșii", "particule microscopice din celulă unde sunt sintetizate proteinele", "baterii electrice care nu se opresc niciodată", "substanțe chimice folosite la rafinarea petrolului"], "c": 1}
 ];
 const Q=new Map(BANCO.map(q=>[q.n,q])), IDS=BANCO.map(q=>q.n), TOTAL=IDS.length;
-const CLAVE="test-rumano-v1", FOLDER_MAX=8;
+const CLAVE="test-rumano-v1", FOLDER_MAX=8, MIN=5;
 const REF=/todas las anteriores|ninguna|ambas|[a-d] y [a-d]\b|toate (cele|variantele|răspunsurile)|nici(unul|una|o variantă)|niciun|ambele|amândou|[a-d] și [a-d]\b|(all|none) of the|both /i;
 
 /* ---------- Azar ---------- */
@@ -177,7 +188,7 @@ function sanear(d){ // reconstruye el estado aceptando solo valores válidos
   const resp=a=>[0,1,2,3].includes(a)?a:null;
   const items=t=>t&&Array.isArray(t.items)?t.items.filter(i=>i&&Q.has(i.id)):[];
   const s=nuevo();
-  if([7,8,9].includes(d.size))s.size=d.size;
+  if(Number.isInteger(d.size)&&d.size>=MIN&&d.size<=TOTAL)s.size=d.size;
   if([1,2].includes(d.rule))s.rule=d.rule;
   s.deck=ids(d.deck);s.last=ids(d.last);s.fSeen=ids(d.fSeen);s.fPrev=ids(d.fPrev);s.fLast=Q.has(d.fLast)?d.fLast:null;
   for(const id of IDS){const f=d.folder[id];if(f)s.folder[id]={t:ent(f.t,1),r:ent(f.r,0)}}
@@ -205,9 +216,9 @@ let S=cargar();
 function sacarNormal(n){
   let pick;
   if(S.deck.length>=n)pick=S.deck.splice(0,n);
-  else{ // fin de vuelta: sobrantes + mazo nuevo, con sobrantes y test anterior al final
-    const resto=S.deck, fuera=new Set([...resto,...S.last]);
-    const mazo=[...barajar(IDS.filter(i=>!fuera.has(i))),...barajar([...fuera])];
+  else{ // fin de vuelta: sobrantes + mazo nuevo; al final las del test anterior y, las últimas, las sobrantes (así ningún test repite pregunta)
+    const resto=S.deck, enResto=new Set(resto), ult=new Set(S.last.filter(i=>!enResto.has(i)));
+    const mazo=[...barajar(IDS.filter(i=>!enResto.has(i)&&!ult.has(i))),...barajar([...ult]),...barajar(resto)];
     pick=[...resto,...mazo.splice(0,n-resto.length)];
     S.deck=mazo;S.laps++;
   }
@@ -231,7 +242,7 @@ const ordenOpciones=q=>q.o.some(o=>REF.test(o))?[0,1,2,3]:barajar([0,1,2,3]);
 function empezar(k){
   const ids=k==="f"?sacarFalladas():sacarNormal(S.size);
   S.cur={k,pos:0,items:ids.map(id=>({id,ans:null,ord:ordenOpciones(Q.get(id))}))};
-  guardar();ir("test");
+  mapa=null;guardar();ir("test");
 }
 function corregir(){
   const h={f:Date.now(),k:S.cur.k,ok:0,ko:0,nu:0}, fuera=[];
@@ -268,7 +279,7 @@ const L="abcd", pct=(a,b)=>(b?Math.round(a/b*1000)/10:0).toLocaleString("es-ES")
 let vista=MOVIL&&!INSTALADA&&!S.hist.length&&!S.cur?"instalar":"home", filtro="todas";
 function ir(v){vista=v;pintar();scrollTo(0,0);const h=app.querySelector("h1");if(h)h.focus({preventScroll:true})}
 function pintar(){
-  $("#salir").hidden=vista==="home";
+  $("header").hidden=vista==="home";
   app.innerHTML=(guardaOK?"":'<div class="aviso">El navegador no permite guardar aquí: el progreso se perderá al cerrar. Expórtalo antes de salir.</div>')+VISTAS[vista]();
 }
 function preguntar(t,p,si,no="Cancelar"){
@@ -283,25 +294,34 @@ const meta=(q,ex="")=>`<div class="meta"><span>Pregunta ${q.n} del PDF, página 
 const nota=q=>(q.e?`<p class="nota pdf">Errata corregida en c). El PDF pone «${ro(q.e[0])}»; lo correcto es «${ro(q.e[1])}».</p>`:"")+(q.x?`<p class="nota pdf">Nota del PDF: <span lang="en" translate="no">${esc(q.x)}</span></p>`:'<p class="nota">Sin explicación en el PDF</p>');
 const sol=q=>`<p class="sol ok"><small>✓ Respuesta correcta</small>${ro(L[q.c]+") "+q.o[q.c])}</p>`;
 
+const porc=()=>`calc(15px + (100% - 30px)*${(S.size-MIN)/(TOTAL-MIN)})`; // centro del tirador
+let mapa=null; // números del test: null = abiertos solo si son 10 o menos
+function talla(v,guarda){
+  S.size=Math.min(TOTAL,Math.max(MIN,v));
+  const n=$("#num");n.value=S.size;n.style.setProperty("--p",porc());$(".num output").textContent=S.size;
+  if(guarda)guardar();
+}
+
 const VISTAS={
 instalar(){
   const pasos=IOS?`<ol class="pasos"><li>Abre este enlace en <b>Safari</b>.</li><li>Pulsa <b>Compartir</b> (cuadrado con una flecha hacia arriba). Si no lo ves, está en el botón de los <b>tres puntos</b>, junto a la dirección.</li><li>Baja y elige <b>Añadir a pantalla de inicio</b>.</li><li>Deja activado <b>Abrir como app web</b>, si aparece, y pulsa <b>Añadir</b>.</li></ol>`
     :ANDROID?`<ol class="pasos"><li>Abre este enlace en <b>Chrome</b>.</li><li>Pulsa el menú de los <b>tres puntos</b>, arriba a la derecha.</li><li>Elige <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>, y confirma.</li></ol>`
     :'<p>Abre este mismo enlace en el móvil y te saldrán los pasos para instalarla.</p>';
-  return `<h1 tabindex="-1" style="text-align:center">Instala Test de Rumano</h1><section class="caja inst"><img src="icon-192.png" alt="">
+  return `<h1 tabindex="-1" style="text-align:center">Instala Test de Rumano</h1><section class="inst"><img src="icon-192.png" alt="">
   ${hecho?"<p><b>Instalada.</b> Ábrela desde el icono de tu pantalla de inicio.</p>":aviso?'<button class="pri gordo" data-a="instala">Instalar la app</button><p class="gris" style="margin-top:12px">Funciona sin conexión. Tu progreso se guarda solo en este dispositivo.</p>'
     :pasos+`<p class="gris">Funciona sin conexión y tu progreso se guarda solo en este dispositivo.${IOS?" Instálala antes de empezar: lo que hagas en Safari no pasa a la app.":""}</p>`}</section>
-  <button data-a="inicio" style="width:100%">Usar sin instalar</button>`;
+  <button data-a="inicio" class="liso" style="width:100%;margin-top:12px">Usar sin instalar</button>`;
 },
 home(){
   const nf=Object.keys(S.folder).length, c=S.cur, hechas=c?c.items.filter(i=>i.ans!==null).length:0;
-  return `<h1 tabindex="-1">Romanian Culture and Civilisation</h1>
-  ${c?`<section class="caja"><h2>Tienes un test a medias</h2><p class="gris">${c.k==="f"?"Test de falladas":"Test normal"}, ${hechas} de ${c.items.length} respondidas.</p>
-  <div class="fila"><button class="pri" data-a="seguir">Continuar test</button><button class="peligro" data-a="abandonar">Abandonar</button></div></section>`:""}
-  <section class="caja"><button class="pri gordo" data-a="normal">Hacer test (${S.size} preguntas)</button>
-  <div class="fila sep" style="margin:12px 0 0"><span class="gris">Preguntas por test</span>${seg("size",[[7,"7"],[8,"8"],[9,"9"]],S.size,"Preguntas por test")}</div></section>
-  <section class="caja"><button class="sec gordo" data-a="falladas" ${nf?"":"disabled"}>Hacer test de falladas (${nf})</button>${nf?"":'<p class="gris" style="margin:10px 0 0">No tienes preguntas falladas.</p>'}</section>
-  <button style="width:100%" data-a="opciones">Progreso y opciones</button>`;
+  return `<div class="inicio"><h1 tabindex="-1">Romanian Culture and Civilization</h1>
+  ${c?`<section class="medias"><h2>Tienes un test a medias</h2><p class="gris">${c.k==="f"?"Test de falladas":"Test normal"}, ${hechas} de ${c.items.length} respondidas.</p>
+  <div class="fila"><button class="pri" data-a="seguir">Continuar test</button><button class="liso peligro" data-a="abandonar">Abandonar</button></div></section>`:""}
+  <p class="num"><output for="num">${S.size}</output>preguntas</p>
+  <div class="desl"><button data-a="paso" data-v="-1" aria-label="Una pregunta menos">−</button><input type="range" id="num" min="${MIN}" max="${TOTAL}" value="${S.size}" style="--p:${porc()}" aria-label="Preguntas por test"><button data-a="paso" data-v="1" aria-label="Una pregunta más">+</button></div>
+  <button class="pri gordo" data-a="normal">Hacer test</button>
+  <button class="sec gordo" data-a="falladas" ${nf?"":"disabled"}>${nf?`Hacer test de falladas (${nf})`:"No tienes preguntas falladas"}</button>
+  <button class="liso" data-a="opciones">Progreso y opciones</button></div>`;
 },
 opciones(){
   const nor=S.hist.filter(h=>h.k==="n"), sum=(a,k)=>a.reduce((x,h)=>x+h[k],0), ok=sum(nor,"ok"), tot=ok+sum(nor,"ko")+sum(nor,"nu");
@@ -320,15 +340,15 @@ opciones(){
   <div class="fila"><button data-a="exportar">Exportar progreso</button><button data-a="importar">Importar progreso</button></div></section>`;
 },
 test(){
-  const c=S.cur, n=c.items.length, it=c.items[c.pos], q=Q.get(it.id), r=c.items.filter(i=>i.ans!==null).length;
-  return `<div class="test"><div class="cab"><div class="fila sep"><h1 tabindex="-1" style="margin:0">Pregunta ${c.pos+1}</h1><span>Respondidas <b>${r} / ${n}</b></span></div>
-  <div class="barra" role="progressbar" aria-label="Preguntas respondidas" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${r}"><i style="width:${r/n*100}%"></i></div></div>
-  <section class="caja"><p class="enun">${ro(q.q)}</p>
+  const c=S.cur, n=c.items.length, it=c.items[c.pos], q=Q.get(it.id), r=c.items.filter(i=>i.ans!==null).length, fin=c.pos===n-1, ver=mapa??n<=10;
+  return `<div class="cab"><h1 tabindex="-1">Pregunta ${c.pos+1} de ${n}</h1><span class="gris">${pl(r,"respondida")}</span></div>
+  <div class="barra" role="progressbar" aria-label="Preguntas respondidas" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${r}"><i style="--p:${r/n*100}%"></i></div>
+  <p class="enun">${ro(q.q)}</p>
   ${it.ord.map((o,i)=>`<button class="op" data-a="resp" data-v="${o}" aria-pressed="${it.ans===o}"><b>${"ABCD"[i]}</b>${ro(q.o[o])}</button>`).join("")}
-  <div class="fila sep nav" style="margin-top:8px"><button data-a="pos" data-v="${c.pos-1}" ${c.pos?"":"disabled"}>Anterior</button><button data-a="pos" data-v="${c.pos+1}" ${c.pos<n-1?"":"disabled"}>Siguiente</button></div></section>
-  <aside class="caja"><div class="cuad">${c.items.map((x,i)=>`<button data-a="pos" data-v="${i}" class="${x.ans!==null?"r":""}" ${i===c.pos?'aria-current="true"':""} aria-label="Pregunta ${i+1}, ${x.ans!==null?"respondida":"pendiente"}">${i+1}</button>`).join("")}</div>
-  <div class="ley"><span><i style="background:#fff"></i>Pendiente</span><span><i style="background:var(--azul)"></i>Respondida</span><span><i style="border-color:#f2a900;border-width:3px"></i>Actual</span></div>
-  <button class="pri" style="width:100%" data-a="fin">Finalizar y corregir test</button></aside></div>`;
+  <div class="fila nav"><button data-a="pos" data-v="${c.pos-1}" ${c.pos?"":"disabled"}>Anterior</button>${fin?'<button class="pri" data-a="fin">Corregir test</button>':`<button class="pri" data-a="pos" data-v="${c.pos+1}">Siguiente</button>`}</div>
+  <div class="mapa">${n>10?`<button class="liso" data-a="mapa" aria-expanded="${ver}">${ver?"Ocultar":"Ver"} las ${n} preguntas</button>`:""}
+  ${ver?`<div class="cuad">${c.items.map((x,i)=>`<button data-a="pos" data-v="${i}" class="${x.ans!==null?"r":""}" ${i===c.pos?'aria-current="true"':""} aria-label="Pregunta ${i+1}, ${x.ans!==null?"respondida":"pendiente"}">${i+1}</button>`).join("")}</div>`:""}
+  ${fin?"":'<button class="liso" data-a="fin">Terminar y corregir ya</button>'}</div>`;
 },
 res(){
   const R=S.res, n=R.items.length, est=i=>i.ans===null?"nu":i.ans===Q.get(i.id).c?"ok":"ko";
@@ -338,8 +358,8 @@ res(){
   return `<h1 tabindex="-1">Resultado del test${R.k==="f"?" de falladas":""}</h1>
   <div class="marc"><div class="ok"><strong>${cu.ok} <span>(${pct(cu.ok,n)} %)</span></strong>Preguntas acertadas</div><div class="ko"><strong>${cu.ko} <span>(${pct(cu.ko,n)} %)</span></strong>Preguntas falladas</div>${cu.nu?`<div class="nu"><strong>${cu.nu} <span>(${pct(cu.nu,n)} %)</span></strong>Sin responder</div>`:""}</div>
   ${R.fuera.length?`<p>${R.fuera.length===1?"Ha salido 1 pregunta":"Han salido "+R.fuera.length+" preguntas"} de la carpeta de falladas.</p>`:""}
-  <div class="fila" style="margin-bottom:20px">${R.k==="f"&&hayF?'<button class="pri" data-a="falladas">Repetir con las falladas</button>':`<button class="pri" data-a="normal">Hacer otro test (${S.size} preguntas)</button>`}<button data-a="carpeta">Carpeta de falladas (${hayF})</button></div>
-  <div class="fila sep" style="margin-bottom:8px"><h2 style="margin:0">Corrección</h2>${seg("filtro",[["todas","Todas"],["ko","Solo falladas"],["ok","Solo acertadas"]],filtro,"Filtrar")}</div>
+  <div class="fila" style="margin-bottom:20px">${R.k==="f"&&hayF?'<button class="pri" data-a="falladas">Repetir con las falladas</button>':`<button class="pri" data-a="normal">Hacer otro test</button>`}<button data-a="carpeta">Carpeta de falladas (${hayF})</button></div>
+  <div class="fila sep" style="margin-bottom:8px"><h2 style="margin:0">Corrección</h2>${seg("filtro",[["todas","Todas"],["ko","Falladas"],["ok","Acertadas"]],filtro,"Filtrar")}</div>
   <p class="gris">Aquí las opciones salen en el orden y con las letras del PDF; en el test estaban barajadas.</p>
   ${ver.map(([i,k,e])=>{const q=Q.get(i.id);return `<article class="caja">${meta(q,`<b class="${e==="ok"?"v":e==="ko"?"x":""}">${k+1}. ${{ok:"Acertada",ko:"Fallada",nu:"Sin responder"}[e]}</b>`)}
   <ul class="lista">${q.o.map((o,j)=>`<li class="${j===i.ans?e:""}">${j===i.ans?`<small>${e==="ok"?"✓ Tu respuesta, correcta":"✗ Tu respuesta"}</small>`:""}${ro(L[j]+") "+o)}</li>`).join("")}</ul>
@@ -371,7 +391,7 @@ const ACC={
   },
   normal:()=>lanzar("n"), falladas:()=>lanzar("f"), seguir:()=>ir("test"), carpeta:()=>ir("carpeta"), opciones:()=>ir("opciones"), verres:()=>{filtro="todas";ir("res")},
   async abandonar(){if(await preguntar("¿Abandonar el test?","No se corregirá y sus preguntas cuentan como vistas en este ciclo.","Abandonar")){S.cur=null;guardar();ir("home")}},
-  size(v){S.size=+v;guardar();pintar()}, rule(v){S.rule=+v;guardar();pintar()}, filtro(v){filtro=v;pintar()},
+  paso(v){talla(S.size+ +v,true)}, mapa(){mapa=!(mapa??S.cur.items.length<=10);pintar();app.querySelector('[data-a="mapa"]').focus({preventScroll:true})}, rule(v){S.rule=+v;guardar();pintar()}, filtro(v){filtro=v;pintar()},
   resp(v){S.cur.items[S.cur.pos].ans=+v;guardar();pintar()},
   pos(v){S.cur.pos=+v;guardar();ir("test")},
   async fin(){
@@ -394,8 +414,9 @@ const ACC={
 app.addEventListener("click",e=>{
   const b=e.target.closest("[data-a]");if(!b||b.disabled)return;
   const {a,v}=b.dataset;ACC[a](v);
-  if(["resp","size","rule","filtro"].includes(a))app.querySelector(`[data-a="${a}"][data-v="${v}"]`)?.focus({preventScroll:true});
+  if(["resp","rule","filtro"].includes(a))app.querySelector(`[data-a="${a}"][data-v="${v}"]`)?.focus({preventScroll:true});
 });
+for(const e of ["input","change"])app.addEventListener(e,x=>{if(x.target.id==="num")talla(+x.target.value,e==="change")});
 $("#salir").onclick=()=>ir("home");
 $("#fich").onchange=async e=>{
   const f=e.target.files[0];e.target.value="";if(!f)return;
