@@ -333,6 +333,7 @@ opciones(){
   ${dato(S.hist.length,(S.hist.length===1?"test hecho":"tests hechos")+(nF?` (${nF} de falladas)`:""))}${dato(dadas,dadas===1?"vuelta completa a las "+TOTAL:"vueltas completas a las "+TOTAL)}${dato(nf,nf===1?"pregunta en la carpeta de falladas":"preguntas en la carpeta de falladas")}</dl>
   <p class="gris" style="margin:16px 0 0">${vis===TOTAL?"Han salido las "+TOTAL+" preguntas. El próximo test empieza otra vuelta.":`Vuelta ${S.laps+1}: han salido ${vis} de ${TOTAL} preguntas.`}${nu?` Has dejado ${nu} sin responder en total.`:""}</p>
   ${S.hist.length?`<details style="margin-top:16px"><summary>Últimos resultados</summary><table><tr><th>Fecha</th><th>Test</th><th>Aciertos</th></tr>${S.hist.slice(-10).reverse().map(h=>`<tr><td>${new Date(h.f).toLocaleString("es-ES",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</td><td>${h.k==="f"?"Falladas":"Normal"}</td><td>${h.ok} / ${h.ok+h.ko+h.nu}</td></tr>`).join("")}</table></details>`:""}</section>
+  ${S.res?'<button style="width:100%;min-height:58px;margin-bottom:12px" data-a="verres">Ver última corrección</button>':""}
   <button class="sec" style="margin-bottom:16px" data-a="carpeta">Ver preguntas falladas (${nf})</button>
   <section class="caja"><h2>Compartir la app</h2><p class="gris">Envía el enlace para que otra persona se la instale. Tu progreso no se comparte.</p>
   <div class="fila"><button data-a="compartir">Compartir la app</button>${INSTALADA||hecho?"":'<button data-a="verinst">Instalar</button>'}</div></section>
