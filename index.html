@@ -7,7 +7,7 @@
 <title>Test de Rumano</title>
 <meta name="description" content="50 preguntas tipo test de cultura y civilización rumana.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#fbf5e9">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Test Rumano">
@@ -15,12 +15,12 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>
-:root{--azul:#0b4a94;--azul-osc:#073569;--azul-cl:#edf3fb;--texto:#17202b;--gris:#5a6573;--borde:#e3e7ed;--suave:#f4f6f9;
---verde:#14702f;--verde-cl:#ebf7ee;--rojo:#b3201d;--rojo-cl:#fdf0ef;--ambar:#7a4d00;
+:root{--fondo:#fbf5e9;--azul:#0b4a94;--azul-osc:#073569;--azul-cl:#dfeaf5;--texto:#2a231a;--gris:#6a5f50;--borde:#e8dcc5;--suave:#f2e8d5;--pista:#e6d9c0;--sol:#fce39a;--sol-osc:#f9d876;--sol-tx:#5a4100;
+--verde:#14702f;--verde-cl:#dff0dc;--rojo:#a81c19;--rojo-cl:#fbe0da;--ambar:#7a4d00;
 --bandera:linear-gradient(90deg,#0b4a94 0 33.33%,#fcd116 33.33% 66.66%,#ce1126 66.66%)}
-*{box-sizing:border-box}
+*{box-sizing:border-box;touch-action:manipulation} /* sin zoom al tocar dos veces; con dos dedos sigue */
 [hidden]{display:none!important}
-body{margin:0;background:#fff;color:var(--texto);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body{margin:0;background:var(--fondo);color:var(--texto);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 header,main{max-width:640px;margin:auto;padding:0 20px}
 header{padding-top:12px}
 main{padding-top:16px;padding-bottom:56px}
@@ -30,13 +30,13 @@ p{margin:0 0 12px}
 .gris{color:var(--gris);font-size:.92rem}
 .caja{padding:24px 0;border-top:1px solid var(--borde)}
 h1+.caja{border-top:0;padding-top:4px}
-button{font:inherit;color:inherit;cursor:pointer;min-height:48px;border-radius:12px;border:0;background:var(--suave);padding:10px 18px;font-weight:600}
-button:hover:not(:disabled){background:#e9edf3}
+button{-webkit-user-select:none;user-select:none;font:inherit;color:inherit;cursor:pointer;min-height:48px;border-radius:12px;border:0;background:var(--suave);padding:10px 18px;font-weight:600}
+button:hover:not(:disabled){background:#eadfc9}
 button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
 button:disabled{opacity:.45;cursor:default}
 .pri{background:var(--azul);color:#fff}.pri:hover:not(:disabled){background:var(--azul-osc)}
 .gordo{width:100%;font-size:1.15rem;min-height:62px}
-.sec{width:100%;min-height:58px;background:var(--azul-cl);color:var(--azul)}.sec:hover:not(:disabled){background:#dfe9f7}
+.sec{width:100%;min-height:58px;background:var(--sol);color:var(--sol-tx)}.sec:hover:not(:disabled){background:var(--sol-osc)}
 .liso{background:none;color:var(--gris)}
 .peligro{color:var(--rojo)}
 #salir{background:none;color:var(--azul);padding:10px 0}
@@ -45,26 +45,26 @@ button:disabled{opacity:.45;cursor:default}
 .sep{justify-content:space-between}
 .seg{display:inline-flex;border-radius:12px;padding:3px;background:var(--suave)}
 .seg button{background:none;min-width:46px;min-height:44px;padding:8px 13px;border-radius:9px}
-.seg button[aria-pressed=true]{background:#fff;color:var(--azul);box-shadow:0 1px 3px #17202b2e}
+.seg button[aria-pressed=true]{background:#fff;color:var(--azul);box-shadow:0 1px 3px #4a38162e}
 .inicio{display:grid;gap:12px;padding-top:7vh}
 .inicio h1{font-size:2.15rem;margin:0 0 5vh}
-.medias{background:var(--azul-cl);border-radius:16px;padding:18px;margin-bottom:20px}.medias p{margin-bottom:14px}
+.medias{background:#fff;border-radius:16px;padding:18px;margin-bottom:20px}.medias p{margin-bottom:14px}
 .num{margin:0;font-size:1.15rem;font-weight:600}.num output{font-size:3.4rem;font-weight:700;line-height:1;letter-spacing:-.03em;margin-right:8px;font-variant-numeric:tabular-nums}
 .desl{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .desl button{flex:none;width:48px;padding:0;font-size:1.5rem;line-height:1;border-radius:50%}
 .desl input{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:48px;margin:0;background:none;cursor:pointer;border-radius:12px;touch-action:pan-y}
-.desl input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,transparent var(--p),#dfe4ea var(--p)),var(--bandera)}
-.desl input::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,transparent var(--p),#dfe4ea var(--p)),var(--bandera)}
+.desl input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,transparent var(--p),var(--pista) var(--p)),var(--bandera)}
+.desl input::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,transparent var(--p),var(--pista) var(--p)),var(--bandera)}
 .desl input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:#fff;border:0;box-shadow:0 1px 6px #17202b59}
 .desl input::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#fff;border:0;box-shadow:0 1px 6px #17202b59}
 .datos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 14px;margin:0}
 .datos div{display:flex;flex-direction:column}
 .datos dt{color:var(--gris);font-size:.88rem;line-height:1.35;order:2}.datos dd{margin:0;font-size:1.7rem;font-weight:700;line-height:1.25}
-.barra{height:6px;border-radius:3px;background:#dfe4ea;overflow:hidden;margin:12px 0 26px}
+.barra{height:6px;border-radius:3px;background:var(--pista);overflow:hidden;margin:12px 0 26px}
 .barra i{display:block;height:100%;background:var(--bandera);clip-path:inset(0 calc(100% - var(--p)) 0 0)}
 .cab{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.cab h1{margin:0;font-size:1.15rem;letter-spacing:0}
 .enun{font-size:1.4rem;line-height:1.35;font-weight:650;letter-spacing:-.01em;margin:0 0 22px;overflow-wrap:anywhere}
-.op{display:flex;gap:14px;align-items:center;width:100%;text-align:left;min-height:62px;margin-bottom:10px;font-weight:500;font-size:1.06rem;line-height:1.35;padding:12px 18px;border-radius:14px}
+.op{display:flex;gap:14px;align-items:center;width:100%;text-align:left;min-height:62px;margin-bottom:10px;font-weight:500;font-size:1.06rem;line-height:1.35;padding:12px 18px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--borde)}
 .op b{flex:none;width:1em;color:var(--azul)}
 .op[aria-pressed=true]{background:var(--azul)!important;color:#fff}.op[aria-pressed=true] b{color:#fff}
 .nav{margin:18px 0 28px}.nav button{flex:1}
@@ -93,7 +93,7 @@ button:disabled{opacity:.45;cursor:default}
 details table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.93rem}
 details td,details th{text-align:left;padding:8px 4px;border-top:1px solid var(--borde)}
 summary{cursor:pointer;font-weight:600;padding:8px 0}
-dialog{border:0;border-radius:18px;padding:24px;max-width:430px;width:calc(100% - 40px);color:inherit;box-shadow:0 10px 40px #0004}
+dialog{background:#fffdf8;border:0;border-radius:18px;padding:24px;max-width:430px;width:calc(100% - 40px);color:inherit;box-shadow:0 10px 40px #0004}
 dialog::backdrop{background:#0b1a2c80}
 dialog .fila{justify-content:flex-end;margin-top:18px}
 @media(max-width:480px){.datos dd{font-size:1.4rem}.enun{font-size:1.25rem}}
@@ -417,6 +417,7 @@ app.addEventListener("click",e=>{
   if(["resp","rule","filtro"].includes(a))app.querySelector(`[data-a="${a}"][data-v="${v}"]`)?.focus({preventScroll:true});
 });
 for(const e of ["input","change"])app.addEventListener(e,x=>{if(x.target.id==="num")talla(+x.target.value,e==="change")});
+document.addEventListener("dblclick",e=>e.preventDefault()); // refuerzo para iPhone: sin zoom al tocar dos veces
 $("#salir").onclick=()=>ir("home");
 $("#fich").onchange=async e=>{
   const f=e.target.files[0];e.target.value="";if(!f)return;
