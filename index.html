@@ -22,7 +22,9 @@
 [hidden]{display:none!important}
 body{margin:0;background:var(--fondo);color:var(--texto);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 header,main{max-width:640px;margin:auto;padding:0 20px}
-header{padding-top:12px}
+header{padding-top:12px;display:flex;justify-content:space-between;align-items:center}
+#ingles{font-size:.92rem;padding:8px 14px;min-height:44px}
+.en{display:block;font-size:.86rem;line-height:1.35;font-weight:400;letter-spacing:0;color:var(--gris);margin-top:4px}.sin-en .en{display:none}
 main{padding-top:16px;padding-bottom:56px}
 h1{font-size:1.6rem;line-height:1.2;letter-spacing:-.015em;margin:0 0 20px;text-wrap:balance}h1:focus{outline:0}
 h2{font-size:1.08rem;margin:0 0 10px}
@@ -66,7 +68,8 @@ button:disabled{opacity:.45;cursor:default}
 .enun{font-size:1.4rem;line-height:1.35;font-weight:650;letter-spacing:-.01em;margin:0 0 22px;overflow-wrap:anywhere}
 .op{display:flex;gap:14px;align-items:center;width:100%;text-align:left;min-height:62px;margin-bottom:10px;font-weight:500;font-size:1.06rem;line-height:1.35;padding:12px 18px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--borde)}
 .op b{flex:none;width:1em;color:var(--azul)}
-.op[aria-pressed=true]{background:var(--azul)!important;color:#fff}.op[aria-pressed=true] b{color:#fff}
+.op[aria-pressed=true]{background:var(--azul)!important;color:#fff}.op[aria-pressed=true] b{color:#fff}.op[aria-pressed=true] .en{color:#dfe9f5}
+.ok .en,.ko .en{color:inherit}
 .nav{margin:18px 0 28px}.nav button{flex:1}
 .mapa{border-top:1px solid var(--borde);padding-top:16px;display:grid;gap:12px}
 .cuad{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
@@ -103,7 +106,7 @@ dialog .fila{justify-content:flex-end;margin-top:18px}
 </style>
 </head>
 <body>
-<header hidden><button id="salir">Inicio</button></header>
+<header hidden><button id="salir">Inicio</button><button id="ingles"></button></header>
 <main id="app"></main>
 <dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><p id="dp"></p><div class="fila"><button id="dn"></button><button id="ds" class="pri"></button></div></dialog>
 <input type="file" id="fich" accept=".json,application/json" hidden>
@@ -162,6 +165,60 @@ const BANCO=[
 {"n": 49, "p": 7, "q": "Prin ce s-a remarcat automobilul fără precedent conceput și construit de inginerul Aurel Persu în 1922?", "o": ["avea o formă aerodinamică revoluționară inspirată din natură, cu roțile incluse în interiorul caroseriei.", "era echipat cu primul motor rotativ Wankel din istorie.", "folosea tracțiune magnetică pe șine speciale.", "avea caroseria fabricată integral din sticlă securizată transparentă."], "c": 0},
 {"n": 50, "p": 7, "q": "Ce sunt „ribozomii”, descoperiți de laureatul Premiului Nobel George Emil Palade?", "o": ["paraziți microscopici care distrug globulele roșii", "particule microscopice din celulă unde sunt sintetizate proteinele", "baterii electrice care nu se opresc niciodată", "substanțe chimice folosite la rafinarea petrolului"], "c": 1}
 ];
+/* Traducción al inglés (no viene en el PDF). q = enunciado, o = opciones a-d; "" u o ausente = quedaría igual o casi igual.
+   v = lo que delataría la respuesta: solo se enseña ya corregida la pregunta (corrección y carpeta), en lugar de q u o. */
+const EN={
+1:{q:"Which are Romania’s neighbours to the north, east, south, south-west and west?",o:["Ukraine, Republic of Moldova, Bulgaria, Serbia, Hungary","Poland, Ukraine, Republic of Moldova, Bulgaria, Serbia","Hungary, Republic of Moldova, Bulgaria, Serbia, Poland","Ukraine, Hungary, Bulgaria, Serbia, Republic of Moldova"]},
+2:{q:"Which sea borders Romania in the east and south-east?",o:["Aegean Sea","Mediterranean Sea","Black Sea","Baltic Sea"]},
+3:{q:"Which of the following animals is found in the mountain forests of the Romanian Carpathians?",o:["Red kangaroo","Bactrian camel","Jaguar","Brown bear"]},
+4:{q:"Which of the following states lies south of Romania, with the border marked largely by the Danube?",o:["Hungary","Ukraine","",""]},
+5:{q:"Which building in Bucharest is mentioned as the second largest administrative building in the world?",o:["Romanian Athenaeum","Palace of the Parliament","Palace of Justice","University of Bucharest"]},
+6:{q:"Which institution currently operates in the monumental building of the former Palace of Justice in Craiova?",o:["Craiova City Hall","Museum of Art","University headquarters","Prefecture"]},
+7:{q:"Which prestigious festival does the National Theatre of Craiova organise periodically?",o:["International Festival of Eclectic Architecture","Christmas Market in Europe","International Shakespeare Festival","Paris World’s Fair"]},
+8:{q:"What is the name of the old Dacian and Roman fortress that stood on the present-day territory of Craiova?",o:["Little Paris","","",""]},
+9:{q:"What does the blue on the Romanian flag represent?",o:["the richness of the fields and prosperity","the clear sky, freedom and the deep spirituality of the people","the blood shed by heroes over the centuries","the unity and independence of the state"]},
+10:{q:"Which historical region is represented on Romania’s coat of arms by two dolphins facing each other?",o:["Oltenia with Banat","Moldavia","Transylvania","Dobruja"]},
+11:{q:"Who was the Dacian king who led the fighting against the military campaigns organised by Emperor Trajan?"},
+12:{q:"Which extremely valuable natural resource of Dacia was a huge spoil of war and helped Rome’s finances?",o:["salt","iron","coal","gold and silver"]},
+13:{q:"What is the name of the famous monument in Rome that depicts scenes from the Dacian-Roman wars in stone images?",o:["the Pantheon","Trajan’s Column","the Colosseum","the Arch of Titus"]},
+14:{q:"Which are the Romance languages?",o:["Romanian, Italian, Sardinian, French, Occitan, Spanish, Catalan, Portuguese.","Romanian, Italian, English, French, Spanish, Portuguese, Italian.","German, English, Romanian, French, Italian, Spanish, Portuguese.","Romanian, Italian, French, Spanish, Portuguese."]},
+15:{q:"In what period did the first Dacian-Roman war led by Emperor Trajan take place? (d.Hr. = AD)"},
+16:{q:"In what year did the second Dacian-Roman war end, with the conquest of Dacia and its transformation into a Roman province? (d.Hr. = AD)"},
+17:{q:"Which were the three Romanian principalities of the past?",o:["Transylvania, Oltenia and Muntenia","Wallachia, Moldavia and Transylvania","Moldavia, Bukovina and Dobruja","Craiova, Bucharest and Suceava"]},
+18:{q:"Why did historians call Mircea “cel Bătrân”?",o:["because he became ruler at a very advanced age","because he had white hair and was always tired","to distinguish him from his grandson and because he was a wise leader","because he lived for more than 100 years"],v:{q:"Why did historians call Mircea “cel Bătrân” (the Elder)?"}},
+19:{q:"Where did Mircea cel Bătrân win a famous battle against the Turks?"},
+20:{q:"What did Ștefan cel Mare build after each important military victory?",o:["a large stone fortress for soldiers","a church or a monastery","a huge statue in the city centre","a new palace for his family"]},
+21:{q:"What was the family relationship between Ștefan cel Mare and Vlad Țepeș?",o:["they were brothers","they were father and son","they were first cousins","they were grandfather and grandson"]},
+22:{q:"What was Vlad Țepeș’s favourite punishment for criminals and thieves?",o:["life imprisonment in Bran Castle","banishment from the country","payment of a large sum of money","impalement"],v:{q:"What was Vlad Țepeș’s (Vlad the Impaler’s) favourite punishment for criminals and thieves?"}},
+23:{q:"Which important city is mentioned for the first time in a document signed by Vlad Țepeș in 1459?",v:{o:["","Bucharest","",""]}},
+24:{q:"What extraordinary achievement did Mihai Viteazul have in the year 1600?",o:["he built more than 40 UNESCO monuments","he completely defeated the Ottoman Empire forever","he united the three Romanian principalities for the first time: Wallachia, Moldavia and Transylvania","he rebuilt all the fortresses on the Danube"]},
+25:{q:"What political and military office did Mihai Viteazul hold in Oltenia before becoming ruler?",o:["Ban of Craiova (Bănișor)","Army general at the Chindia Tower","Simple jewellery merchant","Priest at Cozia Monastery"]},
+26:{q:"What physical trait of Mihai Viteazul was unusual for that time?",o:["he was very short and quick-tempered","he had an impressive height of about 1.90 metres","he had a serious health problem with his leg","he was known for his Turkish clothes"]},
+27:{q:"What is the “prispa” of a traditional peasant house in Romania?",o:["a roof made of thick sheet metal.","a secret room for storing grain.","a covered terrace or corridor, located in front of or along the house.","a wooden well in the yard."]},
+28:{q:"Who traditionally wears the “chimir” (the wide leather belt)?",o:["only small children.","only women on holidays.","only monks in monasteries.","men, as part of the Romanian folk costume."]},
+29:{q:"What is the most representative symbol painted on traditional Horezu pottery?",o:["the lion","the fish","the rooster","the elephant"]},
+30:{q:"Which of the following is a traditional Romanian dish made from cornmeal boiled in water?",v:{o:["polenta","","","pasta"]}},
+31:{q:"What is the name of the traditional Romanian shirt worn by women and men, richly decorated with hand-sewn motifs?",v:{o:["T-shirt","jacket","traditional embroidered blouse","swimsuit"]}},
+32:{q:"What do children prepare on the night of 5 to 6 December for Saint Nicholas?",o:["hats on the table","glasses of milk in the garden","clean shoes or boots at the door or window","books in the schoolbag"]},
+33:{q:"What do children and adults sing going from house to house at Christmas?",o:["sad ballads","summer hymns","serenades","carols"]},
+34:{q:"What happens at 12 midnight, at the turn of the year (New Year’s Eve)?",o:["a new year begins and fireworks are set off","flowers are planted in the yard","people go to the beach","dry leaves are gathered"]},
+35:{q:"What colours is the braided cord of the mărțișor offered on 1 March?",o:["black and yellow","blue and brown","white and red","green and orange"]},
+36:{q:"What colour are the eggs traditionally prepared for Easter in Romania?",o:["light green","grey","pale pink","red"]},
+37:{q:"On what day is Romania’s National Day celebrated?",o:["15 June","1 December","1 May","8 March"]},
+38:{q:"What is the traditional sweet cake made at Christmas and Easter in Romania?",v:{o:["","hamburger","plain pancakes","sweet bread"]}},
+39:{q:"In which season do Christmas, Saint Nicholas’ Day and Epiphany take place in Romania?",o:["winter","summer","autumn","spring"]},
+40:{q:"What did Mihai Eminescu mainly do?",o:["painting and architecture","literature and poetry","musical composition","wood sculpture"]},
+41:{q:"George Enescu is a fundamental figure in the field of:",o:["sculpture","music","literature","painting"]},
+42:{q:"Which of the following figures is a world landmark of modern sculpture?"},
+43:{q:"What did Nicolae Paulescu call the substance isolated from the pancreas in 1916, which lowered blood sugar levels?",o:["insulin","penicillin","","pancreine"]},
+44:{q:"What problem did Petrache Poenaru’s invention of 1827 solve?",o:["he created the first engine based on carbon dioxide","he invented the fountain pen with an ink reservoir, making writing faster and cleaner","he designed the longest bridge over the Danube","he synchronised the machine gun with the aircraft propeller"]},
+45:{q:"Which very important European scientific project operates today at Măgurele, near Bucharest?",o:["the largest space station in Europe","the most powerful laser in the world (the ELI-NP project)","the first institute of geriatrics in the world","a liquid-fuel rocket factory"]},
+46:{q:"What new science did the engineer Gogu Constantinescu create, based on transmitting energy through vibrations in liquids?",o:["cybernetics","geriatrics","sonics","aerodynamics"]},
+47:{q:"What makes the “Karpen pile”, invented by Nicolae Vasilescu-Karpen in the first half of the 20th century, famous?",o:["it is the first rechargeable lithium-ion battery in the world.","it uses heavy water to generate cold fusion reactions.","it generates electric current exclusively from nocturnal solar radiation.","it has been working for decades without visible depletion of its active elements, sparking debates about the principles of thermodynamics."]},
+48:{q:"What is the revolutionary theory created by Gogu Constantinescu that allows mechanical energy to be transmitted through vibrations in fluid media?",o:["sonics.","applied magnetohydrodynamics.","turbulent hydrodynamics.","thermodynamics of irreversible processes."]},
+49:{q:"What made the unprecedented car designed and built by the engineer Aurel Persu in 1922 stand out?",o:["it had a revolutionary aerodynamic shape inspired by nature, with the wheels enclosed within the bodywork.","it was equipped with the first Wankel rotary engine in history.","it used magnetic traction on special rails.","it had a body made entirely of transparent safety glass."]},
+50:{q:"What are “ribosomes”, discovered by the Nobel Prize laureate George Emil Palade?",o:["microscopic parasites that destroy red blood cells","microscopic particles in the cell where proteins are synthesised","electric batteries that never stop","chemical substances used in oil refining"]}
+};
 const Q=new Map(BANCO.map(q=>[q.n,q])), IDS=BANCO.map(q=>q.n), TOTAL=IDS.length;
 const CLAVE="test-rumano-v1", FOLDER_MAX=8, MIN=5;
 const REF=/todas las anteriores|ninguna|ambas|[a-d] y [a-d]\b|toate (cele|variantele|răspunsurile)|nici(unul|una|o variantă)|niciun|ambele|amândou|[a-d] și [a-d]\b|(all|none) of the|both /i;
@@ -179,7 +236,7 @@ function barajar(a){ // Fisher-Yates
 }
 
 /* ---------- Estado ---------- */
-const nuevo=()=>({v:1,size:8,rule:2,laps:0,deck:barajar(IDS),last:[],folder:{},fSeen:[],fLast:null,fPrev:[],hist:[],cur:null,res:null});
+const nuevo=()=>({v:1,size:8,rule:2,en:true,laps:0,deck:barajar(IDS),last:[],folder:{},fSeen:[],fLast:null,fPrev:[],hist:[],cur:null,res:null});
 let guardaOK=true;
 function sanear(d){ // reconstruye el estado aceptando solo valores válidos
   if(!d||typeof d!=="object"||d.v!==1||!Array.isArray(d.deck)||!d.folder||typeof d.folder!=="object")throw Error("formato");
@@ -190,6 +247,7 @@ function sanear(d){ // reconstruye el estado aceptando solo valores válidos
   const s=nuevo();
   if(Number.isInteger(d.size)&&d.size>=MIN&&d.size<=TOTAL)s.size=d.size;
   if([1,2].includes(d.rule))s.rule=d.rule;
+  s.en=d.en!==false;
   s.deck=ids(d.deck);s.last=ids(d.last);s.fSeen=ids(d.fSeen);s.fPrev=ids(d.fPrev);s.fLast=Q.has(d.fLast)?d.fLast:null;
   for(const id of IDS){const f=d.folder[id];if(f)s.folder[id]={t:ent(f.t,1),r:ent(f.r,0)}}
   if(Array.isArray(d.hist))s.hist=d.hist.filter(h=>h&&[h.f,h.ok,h.ko,h.nu].every(x=>Number.isInteger(x)&&x>=0)).map(h=>({f:h.f,k:h.k==="f"?"f":"n",ok:h.ok,ko:h.ko,nu:h.nu}));
@@ -275,11 +333,14 @@ if(INSTALADA&&navigator.storage&&navigator.storage.persist)navigator.storage.per
 const $=s=>document.querySelector(s), app=$("#app");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const ro=s=>`<span lang="ro" translate="no">${esc(s)}</span>`;
+// inglés de un enunciado (i = null) o de la opción i; ya = pregunta ya corregida, se puede enseñar todo
+const en=(q,i,ya)=>{const t=EN[q.n], f=x=>x&&(i===null?x.q:x.o&&x.o[i]), v=(ya&&f(t.v))||f(t);return v?`<span class="en" lang="en" translate="no">${esc(v)}</span>`:""};
 const L="abcd", pct=(a,b)=>(b?Math.round(a/b*1000)/10:0).toLocaleString("es-ES"), pl=(n,s)=>n+" "+s+(n===1?"":"s");
 let vista=MOVIL&&!INSTALADA&&!S.hist.length&&!S.cur?"instalar":"home", filtro="todas";
 function ir(v){vista=v;pintar();scrollTo(0,0);const h=app.querySelector("h1");if(h)h.focus({preventScroll:true})}
 function pintar(){
-  $("header").hidden=vista==="home";
+  $("header").hidden=vista==="home";$("#ingles").hidden=!["test","res","carpeta"].includes(vista);
+  document.body.classList.toggle("sin-en",!S.en);$("#ingles").textContent=S.en?"Ocultar inglés":"Mostrar inglés";
   app.innerHTML=(guardaOK?"":'<div class="aviso">El navegador no permite guardar aquí: el progreso se perderá al cerrar. Expórtalo antes de salir.</div>')+VISTAS[vista]();
 }
 function preguntar(t,p,si,no="Cancelar"){
@@ -290,9 +351,9 @@ function preguntar(t,p,si,no="Cancelar"){
   });
 }
 const seg=(acc,ops,act,label)=>`<div class="seg" role="group" aria-label="${label}">${ops.map(([v,t])=>`<button data-a="${acc}" data-v="${v}" aria-pressed="${v===act}">${t}</button>`).join("")}</div>`;
-const meta=(q,ex="")=>`<div class="meta"><span>Pregunta ${q.n} del PDF, página ${q.p}</span>${ex}</div><p class="tq">${ro(q.q)}</p>`;
+const meta=(q,ex="")=>`<div class="meta"><span>Pregunta ${q.n} del PDF, página ${q.p}</span>${ex}</div><p class="tq">${ro(q.q)}${en(q,null,true)}</p>`;
 const nota=q=>(q.e?`<p class="nota pdf">Errata corregida en c). El PDF pone «${ro(q.e[0])}»; lo correcto es «${ro(q.e[1])}».</p>`:"")+(q.x?`<p class="nota pdf">Nota del PDF: <span lang="en" translate="no">${esc(q.x)}</span></p>`:'<p class="nota">Sin explicación en el PDF</p>');
-const sol=q=>`<p class="sol ok"><small>✓ Respuesta correcta</small>${ro(L[q.c]+") "+q.o[q.c])}</p>`;
+const sol=q=>`<p class="sol ok"><small>✓ Respuesta correcta</small>${ro(L[q.c]+") "+q.o[q.c])}${en(q,q.c,true)}</p>`;
 
 const porc=()=>`calc(15px + (100% - 30px)*${(S.size-MIN)/(TOTAL-MIN)})`; // centro del tirador
 let mapa=null; // números del test: null = abiertos solo si son 10 o menos
@@ -344,8 +405,8 @@ test(){
   const c=S.cur, n=c.items.length, it=c.items[c.pos], q=Q.get(it.id), r=c.items.filter(i=>i.ans!==null).length, fin=c.pos===n-1, ver=mapa??n<=10;
   return `<div class="cab"><h1 tabindex="-1">Pregunta ${c.pos+1} de ${n}</h1><span class="gris">${pl(r,"respondida")}</span></div>
   <div class="barra" role="progressbar" aria-label="Preguntas respondidas" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${r}"><i style="--p:${r/n*100}%"></i></div>
-  <p class="enun">${ro(q.q)}</p>
-  ${it.ord.map((o,i)=>`<button class="op" data-a="resp" data-v="${o}" aria-pressed="${it.ans===o}"><b>${"ABCD"[i]}</b>${ro(q.o[o])}</button>`).join("")}
+  <p class="enun">${ro(q.q)}${en(q,null)}</p>
+  ${it.ord.map((o,i)=>`<button class="op" data-a="resp" data-v="${o}" aria-pressed="${it.ans===o}"><b>${"ABCD"[i]}</b><span>${ro(q.o[o])}${en(q,o)}</span></button>`).join("")}
   <div class="fila nav"><button data-a="pos" data-v="${c.pos-1}" ${c.pos?"":"disabled"}>Anterior</button>${fin?'<button class="pri" data-a="fin">Corregir test</button>':`<button class="pri" data-a="pos" data-v="${c.pos+1}">Siguiente</button>`}</div>
   <div class="mapa">${n>10?`<button class="liso" data-a="mapa" aria-expanded="${ver}">${ver?"Ocultar":"Ver"} las ${n} preguntas</button>`:""}
   ${ver?`<div class="cuad">${c.items.map((x,i)=>`<button data-a="pos" data-v="${i}" class="${x.ans!==null?"r":""}" ${i===c.pos?'aria-current="true"':""} aria-label="Pregunta ${i+1}, ${x.ans!==null?"respondida":"pendiente"}">${i+1}</button>`).join("")}</div>`:""}
@@ -363,7 +424,7 @@ res(){
   <div class="fila sep" style="margin-bottom:8px"><h2 style="margin:0">Corrección</h2>${seg("filtro",[["todas","Todas"],["ko","Falladas"],["ok","Acertadas"]],filtro,"Filtrar")}</div>
   <p class="gris">Aquí las opciones salen en el orden y con las letras del PDF; en el test estaban barajadas.</p>
   ${ver.map(([i,k,e])=>{const q=Q.get(i.id);return `<article class="caja">${meta(q,`<b class="${e==="ok"?"v":e==="ko"?"x":""}">${k+1}. ${{ok:"Acertada",ko:"Fallada",nu:"Sin responder"}[e]}</b>`)}
-  <ul class="lista">${q.o.map((o,j)=>`<li class="${j===i.ans?e:""}">${j===i.ans?`<small>${e==="ok"?"✓ Tu respuesta, correcta":"✗ Tu respuesta"}</small>`:""}${ro(L[j]+") "+o)}</li>`).join("")}</ul>
+  <ul class="lista">${q.o.map((o,j)=>`<li class="${j===i.ans?e:""}">${j===i.ans?`<small>${e==="ok"?"✓ Tu respuesta, correcta":"✗ Tu respuesta"}</small>`:""}${ro(L[j]+") "+o)}${en(q,j,true)}</li>`).join("")}</ul>
   ${e==="ok"?"":sol(q)}${nota(q)}</article>`}).join("")||'<p class="caja">No hay preguntas en este filtro.</p>'}`;
 },
 carpeta(){
@@ -419,6 +480,7 @@ app.addEventListener("click",e=>{
 });
 for(const e of ["input","change"])app.addEventListener(e,x=>{if(x.target.id==="num")talla(+x.target.value,e==="change")});
 document.addEventListener("dblclick",e=>e.preventDefault()); // refuerzo para iPhone: sin zoom al tocar dos veces
+$("#ingles").onclick=()=>{S.en=!S.en;guardar();document.body.classList.toggle("sin-en",!S.en);$("#ingles").textContent=S.en?"Ocultar inglés":"Mostrar inglés"};
 $("#salir").onclick=()=>ir("home");
 $("#fich").onchange=async e=>{
   const f=e.target.files[0];e.target.value="";if(!f)return;
